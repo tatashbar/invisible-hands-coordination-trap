@@ -1,0 +1,36 @@
+== mu_V = (1 + 1/alpha) Gamma(1 + 1/alpha)
+  alpha = 0.5  mu_V = 6.0
+  alpha = 1  mu_V = 2.0
+  alpha = 2  mu_V = 1.3293404
+  alpha = 3  mu_V = 1.1906393
+  alpha = 4  mu_V = 1.1330031
+== Gaussian-Weibull frontier at alpha = 1, b = 0: must reproduce the uniform table
+   (new kappa = a r s_N = 2 x old rate; r/sqrt N = sqrt 3 * new kappa)
+  r/sqrtN = 0.1  R = 2.69506 %
+  r/sqrtN = 0.5  R = 12.4972 %
+  r/sqrtN = 1  R = 22.8601 %
+  r/sqrtN = 2  R = 38.8144 %
+  r/sqrtN = 5  R = 65.1391 %
+  r/sqrtN = 10  R = 81.7032 %
+  r/sqrtN = 20  R = 91.4886 %
+== frontier at kappa = 0.1, 1, 10 (b = 0) for the exponents of the figure
+  alpha = 0.5 ['5.2408', '40.754', '97.543']
+  alpha = 1 ['4.6028', '35.059', '89.971']
+  alpha = 2 ['5.1744', '32.752', '75.916']
+  alpha = 3 ['7.1575', '33.207', '66.915']
+== clause frontier p_alpha(m)
+  alpha = 1, m = 1.5 (uniform case, must be 0.90335038): 0.9033503778
+  alpha = 0.5 [('0.25', '0.7803256', 'inverse check', '-1.03e-25'), ('0.5', '0.9189641', 'inverse check', '-5.17e-26'), ('0.75', '0.9779553', 'inverse check', '2.07e-25')]
+  alpha = 2 [('0.25', '0.1068421', 'inverse check', '6.46e-27'), ('0.5', '0.3866064', 'inverse check', '-2.58e-26'), ('0.75', '0.7331732', 'inverse check', '1.29e-26')]
+  alpha = 3 [('0.25', '0.02617501', 'inverse check', '1.94e-26'), ('0.5', '0.1985956', 'inverse check', '-1.29e-26'), ('0.75', '0.5790175', 'inverse check', '-3.88e-26')]
+== simple reserve 1 - exp(-m^alpha) never exceeds p_alpha(m)
+  alpha = 0.5 True
+  alpha = 1 True
+  alpha = 2 True
+  alpha = 3 True
+== design threshold: sup_p p/m_alpha(p)  (k_c = (B-1)/2 times this)
+  alpha = 0.5  sup ratio on grid = 1999.25  at p = 0.0005  ratio at p=0.0005: 1999.25
+  alpha = 1  sup ratio on grid = 0.9998333  at p = 0.0005  ratio at p=0.0005: 0.999833
+  alpha = 2  sup ratio on grid = 0.7653761  at p = 0.926  ratio at p=0.0005: 0.022359
+  alpha = 3  sup ratio on grid = 0.8401965  at p = 0.9965  ratio at p=0.0005: 0.00629931
+  alpha = 4  sup ratio on grid = 0.8825605  at p = 0.9995  ratio at p=0.0005: 0.00334359

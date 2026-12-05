@@ -1,0 +1,47 @@
+== Theorem 2: root of (1-h^2)Phi(h) = h phi(h)
+h0 = 0.8399236757  (paper 0.83992368)   c* = 0.2747902257  (paper 0.27479023)
+phi(h0)+h0 Phi(h0) = 0.95190126
+1/(2 sqrt(6 pi)) = 0.115165 (paper 0.11516);  1/(2 sqrt 3) = 0.288675 (paper 0.28868)
+
+== Theorem 1 table (b = 0): R(kappa, 0), kappa = (r/sqrt N)/(2 sqrt 3)
+r/sqrt N =   0.1:  R =   2.70%  (paper 2.70%)   h* = 0.8455   small-ratio law c* ratio =   2.75%
+r/sqrt N =   0.5:  R =  12.50%  (paper 12.50%)   h* = 0.8678   small-ratio law c* ratio =  13.74%
+r/sqrt N =     1:  R =  22.86%  (paper 22.86%)   h* = 0.8952   small-ratio law c* ratio =  27.48%
+r/sqrt N =     2:  R =  38.81%  (paper 38.81%)   h* = 0.9488   small-ratio law c* ratio =  54.96%
+r/sqrt N =     5:  R =  65.14%  (paper 65.14%)   h* = 1.0963   small-ratio law c* ratio = 137.40%
+r/sqrt N =    10:  R =  81.70%  (paper 81.70%)   h* = 1.2958   small-ratio law c* ratio = 274.79%
+r/sqrt N =    20:  R =  91.49%  (paper 91.49%)   h* = 1.5661   small-ratio law c* ratio = 549.58%
+closed inner integral vs direct: -0.0765158027 vs -0.0765158027
+
+== Theorem 3: p(m)
+m = 0.5: simple reserve 39.35% (paper 39.35);  p(m) = 42.32% (paper 42.32);  z* = 0.5502007416590693
+m = 1: simple reserve 63.21% (paper 63.21);  p(m) = 71.53% (paper 71.53);  z* = 1.2564312086261693
+m = 1.5: simple reserve 77.69% (paper 77.69);  p(m) = 90.34% (paper 90.33);  z* = 2.3366629822630527
+m = 2: simple reserve 86.47% (paper 86.47);  p(m) = 100.00% (paper 100.0);  z* = inf
+
+== Theorem 5: design table, B = 1.25
+k = 0.0000: p* = 100.00% (paper 100.0);  m* = 2.000 (paper 2.0);  net = 0.5000 (paper 0.5);  grid max 0.5000
+k = 0.0250: p* =  96.23% (paper 96.23);  m* = 1.743 (paper 1.743);  net = 0.3068 (paper 0.3068);  grid max 0.3068
+k = 0.0625: p* =  68.38% (paper 68.38);  m* = 0.935 (paper 0.935);  net = 0.1081 (paper 0.1081);  grid max 0.1081
+k = 0.1000: p* =  29.16% (paper 29.16);  m* = 0.325 (paper 0.325);  net = 0.0158 (paper 0.0158);  grid max 0.0158
+k = 0.1250: p* =   0.00% (paper 0);  m* = 0.000 (paper 0);  net = 0.0000 (paper 0);  grid max 0.0000
+k = 0.1500: p* =   0.00% (paper 0);  m* = 0.000 (paper 0);  net = 0.0000 (paper 0);  grid max 0.0000
+inverse check m = 0.3: m(p(m)) = 0.3000000000
+inverse check m = 1.0: m(p(m)) = 1.0000000000
+inverse check m = 1.7: m(p(m)) = 1.7000000000
+
+== Annex A: Kyle example
+beta 0.5, sigma 1.0: Pi^2 = 0.160000, sigma^2 eta(1-eta) = 0.160000
+beta 1.0, sigma 1.0: Pi^2 = 0.250000, sigma^2 eta(1-eta) = 0.250000
+beta 2.0, sigma 0.7: Pi^2 = 0.047639, sigma^2 eta(1-eta) = 0.047639
+2/pi = 0.636620; E[2 S a - a^2] with a = sign(S) sqrt(2/pi): 0.636620
+
+== Annex B: theta = 1.5
+lambda_c = 0.36680049 (paper 0.36680049)
+scalar equations: [0.80093851, 0.51615945, 0.43014293, 0.58499076, 0.06883131]  direct: [0.80093851, 0.58499076, 0.06883131]
+at lambda_c: J* = 0.56598877; right-hand attainable = (1+2 lam_c)^-2 = 0.33273747; ratio = 58.79% (paper 58.79%)
+first best financially feasible from lambda = 1.08206734 (paper 1.08206734)
+lambda 0.3669: eta = 1.990201, J^V/J* = 61.62%
+lambda 0.5000: eta = 1.418742, J^V/J* = 93.28%
+lambda 0.8000: eta = 1.118003, J^V/J* = 99.41%
+lambda 1.0000: eta = 1.027276, J^V/J* = 99.97%

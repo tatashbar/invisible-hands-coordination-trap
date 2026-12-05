@@ -1,0 +1,21 @@
+p(1.5) to 8 digits: 0.90335038
+
+== Theorem 1 at finite N (critical regime), compared with the limit table
+N = 2500, r = 25 (r/sqrt N = 0.5): finite optimum 12.71%   limit 12.5%
+N = 2500, r = 50 (r/sqrt N = 1.0): finite optimum 22.97%   limit 22.86%
+N = 2500, r = 100 (r/sqrt N = 2.0): finite optimum 38.84%   limit 38.81%
+N = 10000, r = 100 (r/sqrt N = 1.0): finite optimum 23.03%   limit 22.86%
+
+== Theorem 2 at finite N (subcritical): p / (r/sqrt N) against c* = 0.27479
+N = 10000, r = 5: p = 1.346%, p/(r/sqrt N) = 0.2692
+N = 10000, r = 10: p = 2.697%, p/(r/sqrt N) = 0.2697
+N = 40000, r = 10: p = 1.373%, p/(r/sqrt N) = 0.2746
+N = 40000, r = 20: p = 2.677%, p/(r/sqrt N) = 0.2677
+
+== Theorem 4: sequential self-financing mechanism (advance clauses), one long project per row
+N = 1000000, r = 50, m = 1.0, target reserve 0.95 z*: adoption 69.98% (target-reserve rate 70.12%, limit p(m) 71.53%), lowest balance 0, seed auctions 3717, target auctions refused 0
+N = 1000000, r = 50, m = 1.0, target reserve 1.0 z*: adoption 71.69% (target-reserve rate 71.99%, limit p(m) 71.53%), lowest balance 0, seed auctions 3717, target auctions refused 4996
+N = 1000000, r = 50, m = 0.5, target reserve 0.95 z*: adoption 40.82% (target-reserve rate 40.87%, limit p(m) 42.32%), lowest balance 0, seed auctions 3717, target auctions refused 0
+N = 1000000, r = 50, m = 1.5, target reserve 0.95 z*: adoption 89.55% (target-reserve rate 89.68%, limit p(m) 90.34%), lowest balance 0, seed auctions 3717, target auctions refused 0
+N = 4000000, r = 100, m = 1.0, target reserve 0.98 z*: adoption 70.94% (target-reserve rate 71.03%, limit p(m) 71.53%), lowest balance 0, seed auctions 7798, target auctions refused 0
+

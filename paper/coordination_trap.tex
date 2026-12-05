@@ -1,0 +1,847 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tabularx,enumitem}
+% Figures: graphicx when its pdfTeX support files are installed; otherwise the pdfTeX primitive is used directly.
+\IfFileExists{epstopdf-base.sty}{\usepackage{graphicx}}{%
+  \newcommand{\includegraphics}[2][]{\pdfximage width .82\linewidth {##2}\pdfrefximage\pdflastximage}}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\emergencystretch=2em
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathcal R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={The Invisible Hand's Coordination Trap: Competition, Holdout, and the Economics of Initial Contract Design}}
+
+\title{The Invisible Hand's Coordination Trap:\\ Competition, Holdout, and the Economics of\\ Initial Contract Design}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Superior production opportunities may arise after contractual rights and private information have been established. Building on collective holdout and stipulated-remedy theory, this paper combines the established large-population limit on holdout financing with the extreme-value behavior of competitive procurement, and derives an exact asymptotic adoption frontier when innovative suppliers compete to replace production that requires the collective release of incumbent obligations. When the supplier-cost distribution has lower-tail behavior $F(x)\sim ax^\alpha$, the critical competition scale is $r_N\asymp N^{\alpha/2}$ suppliers per category, and the exact limiting adoption frontier is Gaussian--Weibull. The square-root competition scale and the Gaussian--exponential frontier are the uniform-cost special case; in that case, with $r_N\to\infty$ and $r_N=o(\sqrt N)$, the optimal adoption fraction is asymptotically $0.27479023\,r_N/\sqrt N$. These are local results at a classical holdout boundary; the square-root financing limit and the three revenue regimes are prior results. A vanishing share of contracts containing initial release terms, of order $r_N^{-1/\alpha}$, changes this frontier and can restore full limiting adoption. Sequential procurement attains the clause frontier asymptotically, without a deficit in any realized state, by pooling realized receipts across categories within the project.
+
+An original-contracting extension incorporates voluntary ex-ante participation, adjustable initial prices, and real design costs. In the specified contract class, compensation for clauses can be incorporated into initial prices. With uniform costs and a given stipulated net release saving $B$, the optimal number of clauses has a critical normalized cost $(B-1)/2$; the lower-tail exponent changes this threshold. These conclusions depend on enforceable initial commitments and a separate replacement-project budget; they are not a general equilibrium theorem about unrestricted contracts. The closest predecessors include Mailath--Postlewaite, Kominers--Weyl, and Aghion--Bolton.
+
+Two mathematical annexes broaden the economic investigation: Annex A derives a sharp price-information/speculative-profit bound, including a fixed-liquidity ceiling for a single round of trading; Annex B characterizes a conditional thin-margin CES procurement frontier and its curvature law. These are independent models, not alternative proofs of the central theorem. The common theme is the distinction between available economic value and the informational, financial, and contractual conditions required to realize it. None contradicts the First Welfare Theorem.
+\end{abstract}
+
+\noindent\textbf{Keywords:} invisible hand; holdout; contract design; stipulated damages; mechanism design; competition; technological replacement.
+
+\section{Introduction}\label{sec:intro}
+The classical case for decentralized economic organization rests partly on the proposition that individuals pursuing their own interests can collectively direct resources toward productive uses. Hayek's account of the price system~\cite{Hayek45} emphasizes the role of prices in communicating dispersed knowledge. Modern welfare economics supplies precise conditions under which competitive equilibrium is Pareto efficient. The present research is not a contradiction of those theorems. It examines what happens when the conditions needed to realize available economic opportunities are themselves constrained by private information, incentives, and existing contractual rights.
+
+The principal question is quantitative. If a superior technology arises after incumbents have acquired rights and learned private costs, how much competition is required to overcome the resulting collective financing problem? Can a small number of advance release provisions restore efficiency, and when is the real expense of drafting and enforcing those provisions worth paying? The paper uses a many-incumbent holdout model with competing innovative suppliers to obtain an exact adoption frontier around a classical boundary, and derives a self-financing implementation and an optimal initial design rule. The results are conditional on contractual and financing restrictions; their mathematical significance is the precise scale of the obstruction and its recovery, not the existence of holdout itself.
+
+The work builds on Mailath and Postlewaite~\cite{MP90} on bargaining with many privately informed agents, Kominers and Weyl~\cite{KW12} on competition and complementary rights, and Aghion and Bolton~\cite{AB87} on stipulated damages and entry. The public-good-like collective release structure is explicitly acknowledged.
+
+The $\sqrt N$ scale of collective financing with many privately informed participants is known. Hellwig~\cite[pp.~598--599]{Hellwig03} shows that with $n$ participants the contribution that each can be induced to make is commensurate to the probability of being pivotal, which is of order $1/\sqrt n$, so that expected aggregate payments are of order $\sqrt n$; he notes that this property is the key to the negative results of Mailath and Postlewaite~\cite{MP90} when costs are proportional to $n$, and his Proposition~4 characterizes the second best of an isoelastic specification through a multiplier of order $\sqrt n$ and a Gaussian limit. Xi and Xie~\cite{XX23} show that the largest total expected payment of any incentive-compatible and individually rational mechanism for a public good with $n$ agents is of order $\sqrt n$, so that provision fails when the cost grows faster than $\sqrt n$ and succeeds when it grows more slowly; they exclude the boundary case in which the cost grows exactly at that rate, and they refer for the rate to Hellwig and to Kleinberg and Yuan~\cite{KY13}. Moosavi Ramezanzadeh and Awan~\cite{MRA26} obtain three population regimes for the attainable revenue (linear, of order $\sqrt n$, and exponentially small) according to the sign of the lower endpoint of the valuation distribution, with a Gaussian local limit at the knife edge. The three regimes of the present model (a fixed cost disadvantage $\varepsilon>0$, the critical window, and an innovative cost floor below one) are of the same kind, and the order $r_N/\sqrt N$ of Theorem~\ref{thm:sharp} is the order that the bound of~\cite{XX23} suggests. What is added here is the supply side and the exact limit: competition among entrants enters the critical limit through an exponential term (a Weibull term for general lower tails of supplier costs), the optimum over divisible allocations is characterized exactly at and near the boundary, and the leading constant for $1\ll r_N\ll\sqrt N$ is explicit. The sharp coefficient and the contract-design results are quantitative refinements of known obstructions, not new obstructions.
+
+The contribution thus concerns an interaction of two asymptotic scales: competitive procurement reduces supplier costs at an extreme-value rate that depends on the cost distribution, whereas aggregate incumbent financing fluctuates at the central-limit rate. For uniform supplier costs the two scales meet when the number of suppliers per category is of order $\sqrt N$, and the limit is the Gaussian--exponential frontier of Theorem~\ref{thm:frontier}. For supplier costs with a regular lower tail of exponent $\alpha$ they meet at a supplier count of order $N^{\alpha/2}$, and the limit is the Gaussian--Weibull frontier of Section~\ref{sec:weibull}. Sections~\ref{sec:general-flex}--\ref{sec:general-design} derive the matching contractual recovery and self-financing implementation, and extend costly original-contract design to regular lower tails. The uniform case supplies a sharp coefficient and an explicit numerical benchmark. These remain local analyses around the holdout boundary, not generic market predictions: in the critical competition regime the innovative cost floor lies within order $1/\sqrt N$ of the mean incumbent virtual value, which in this model equals the incumbent lower endpoint.
+
+\subsection{The broader mathematical limits of the invisible hand}
+Although the central contribution concerns collective holdout and initial contract design, two additional investigations are integral to the broader intellectual motivation. They appear in full as Annexes~\ref{app:info} and~\ref{app:ces}.
+
+\textbf{Annex~\ref{app:info}: the Information Trap.} A sharp Hilbert-space projection inequality links the variance of fundamentals incorporated into competitive prices to the speculative profits available to finance costly knowledge. The fixed-liquidity version bounds informativeness without requiring that liquidity decline as the number of markets grows. Its more restrictive collapse corollary is identified as such, and direct verified information contracts provide an escape. The result is separate from the main text's holdout mechanism: it concerns the production of knowledge before economic transactions can be informed by it.
+
+\textbf{Annex~\ref{app:ces}: the Competitive Efficiency Trap.} A limiting CES welfare optimization characterizes competition and substitutability when the economic margin available for procurement shrinks at the informational-rent scale. It explains a constant-returns discontinuity, gives the curvature transition law, and constructs an asymptotically deficit-free Bayesian mechanism. Its public fallback assumption and thin-margin restriction are stated explicitly; with a fixed positive margin a reserve auction restores full efficiency. The result is a conditional nonuniform-convergence theorem, not a second proof of collective holdout.
+
+Together, the main analysis and both annexes distinguish three objects: the available social value of a better opportunity, the incentives to produce and communicate relevant knowledge, and the institutional capacity to finance voluntary realization. Their independent mechanisms support a shared economic question, not an assertion that all voluntary markets fail. The annexes contain the mathematical arguments (the passage from finite economies to the limiting problem of Annex~\ref{app:ces} in outline), numerical illustrations, and limitations of those analyses.
+
+\subsection{Reading guide and institutional requirements}
+The main text proceeds from the finite threshold characterization through the exact critical and subcritical limits, the advance-clause frontier, sequential financial implementation, original-contract compensation and optimal costly design. It then generalizes the competition and contractual-design frontiers to supplier cost distributions with a regular lower tail, addresses conditional entry, and positions the results against the established public-good financing and remedy literature. The annexes can be read independently.
+
+Bayesian incentive compatibility means truthful reporting is optimal in expectation over others' types; interim individual rationality means participation is voluntary after a participant learns its own type. Expected financial balance permits transfers across hypothetical states in the mathematical expectation; ex-post financial balance forbids any deficit in a realized state. Dominant-strategy truthfulness is stronger than Bayesian truthfulness. Ex-ante participation for an original binding contract is distinct from ex-post participation after private costs become known. We state each requirement where it applies. Real resource costs, not transfers alone, enter the welfare benchmark. Throughout, $\E$ denotes expectation, $\Pp$ probability, $x_+=\max\{x,0\}$, and $\one_A$ the indicator of event $A$.
+\section{Existing rights and technological replacement}
+Consider an established technology involving $N$ incumbent suppliers. Each is contractually entitled to a fixed payment and obligated to perform a necessary production stage. Incumbent physical costs $C_i$ are independent and uniformly distributed on $[1,2]$. An alternative technology subsequently becomes available. There are $r$ innovative suppliers in each of $N$ categories, with independent private costs $c_{ij}\sim U[1+\varepsilon_N,2+\varepsilon_N]$, independent also of incumbent costs. Assume costs are positive. Sections~\ref{sec:weibull}--\ref{sec:general-design} relax the uniform innovative cost law while keeping the same architecture. Innovative inputs are perfect substitutes. If $z_{ij}$ is the purchased quantity from supplier $ij$ and $x_i=\sum_jz_{ij}\in[0,1]$, then
+\begin{equation} y=\frac1N\sum_i x_i\in[0,1] \end{equation}
+is the fraction of established production replaced. Replacing a fraction $y$ releases every incumbent from that same fraction of its obligation; unreleased production is used to supply the remaining output. The original contracted payments do not disappear simply because technological replacement becomes feasible. Instead, incumbents may voluntarily contribute part of their privately known avoided costs in exchange for release.
+
+The final product is private and consumer value is fixed. Nonetheless, collective release is a non-excludable benefit to incumbents, making this a public-good-like buyout model. Its relationship to established holdout theory is central. Contracts may be renegotiated after costs are learned, but the initial baseline obligations are enforceable and agents retain their individual outside options. We assume no earlier complete contingent contract that already implements the future replacement opportunity. The advance-clause extension below relaxes the rigidity of the original contracts. Expected balance permits pooling of monetary surplus across states; no outside subsidy is included.
+
+\section{The two-sided virtual-surplus constraint}
+An incumbent with cost $C$ receives incremental utility $Cy-t$, where $t$ is its payment toward replacement. If its interim release is $Q(C)$, incentive compatibility requires nondecreasing $Q$ and utility $U(C)=U(1)+\int_1^C Q(u)du$. Interim participation requires $U(1)\ge0$. Integration with respect to the uniform law gives
+\[\E[t]\le\E[(2C-2)y].\]
+The incumbent's virtual willingness to pay is $\psi(C)=2C-2$. Let
+\begin{equation} A_N=\frac1N\sum_i\psi(C_i),\qquad \E A_N=1,\quad\Var(A_N)=\frac1{3N}.\end{equation}
+Innovative suppliers' virtual cost is $\phi(c)=c+F(c)/f(c)=2c-1-\varepsilon_N$. If $X_i=\min_j(c_{ij}-1-\varepsilon_N)$, then the least innovative virtual cost in category $i$ is
+\begin{equation}v_i=1+\varepsilon_N+2X_i,\qquad \Pp(X_i>x)=(1-x)^r\quad(0\le x\le1).\end{equation}
+Using the procurement envelope identity (the virtual-value method of Myerson and Satterthwaite~\cite{MS83}) and summing over agents, expected payments to suppliers are at least $\E[\sum_i v_ix_i]$. The buyer has no incremental consumption value from replacing identical output. It can reject renegotiation and cannot be required to finance a net loss. Hence every admissible institution satisfies
+\begin{equation}\E\left[\frac1N\sum_i(A_N-v_i)x_i\right]\ge0.\label{eq:co-budget}\end{equation}
+This constraint allows arbitrary incentive-compatible indirect contracts through the revelation principle. It also allows expected rather than ex-post balance. The upper bounds therefore apply to stricter no-deficit mechanisms.
+
+If incomplete final output is permitted and final output has constant marginal value $NV$ per unit with $V>2$ (so that output is always worth more than its largest possible cost $2N$), the same necessary inequality follows: the buyer must be compensated for lost output. Let $d\ge0$ denote the output shortfall. The release $l_i$ of any incumbent satisfies $0\le l_i\le y+d$. Since $0\le\psi(C_i)\le2<V$, the potential extra virtual release contributions are at most $NA_Nd$ whereas lost final value is $NVd$. This cannot loosen equation~\eqref{eq:co-budget}. The matching constructions use full final output and common release $y$.
+
+\section{The established holdout regime}
+Let $\varepsilon_N=\varepsilon\in(0,1/2)$ be fixed. The minimum innovative virtual cost is $1+\varepsilon$, while $A_N$ concentrates around one. Equation~\eqref{eq:co-budget} implies $\E[(A_N-1-\varepsilon)y]\ge0$. Because $y\le1$,
+\[\frac\varepsilon2\E[y]\le\E[(A_N-1-\varepsilon/2)_+].\]
+Each $\psi(C_i)$ is uniform on $[0,2]$. Hoeffding's inequality gives $\Pp(A_N-1\ge t)\le\exp(-Nt^2/2)$. Integrating the tail and using $\int_a^\infty e^{-Nt^2/2}dt\le (Na)^{-1}e^{-Na^2/2}$ yields
+\begin{equation}\E[y]\le\frac4{N\varepsilon^2}e^{-N\varepsilon^2/8}.\end{equation}
+Yet complete replacement using the cheapest supplier in every category gives
+\[W_N^*\ge N\left(\frac12-\varepsilon-\frac1{r+1}\right).\]
+First-best incremental savings remain proportional to $N$ as competition grows. Real welfare in any admissible mechanism is at most $N\E[y]$ (each incumbent costs at most two, the innovative floor exceeds one; output shortfalls only worsen this bound). Thus the ratio of attainable to first-best welfare tends to zero exponentially.
+
+This conclusion is an application of the large-population bargaining obstruction of Mailath and Postlewaite~\cite{MP90} (see also Rob~\cite{Rob89} on the buyout of many privately informed claimants), not a contribution of this paper. The positive, zero and negative financing-drift regimes and the square-root financing scale are also established in the public-good literature~\cite{Hellwig03,XX23,MRA26}, as discussed in Section~\ref{sec:literature}. The new question concerns the boundary at which supplier competition and collective financing capacity become comparable. If the innovative cost floor is instead fixed strictly below one, an incumbent fee of one per unit released and a reserve auction capped at one already produce asymptotically full adoption as $r\to\infty$. That counter-regime is essential to the interpretation.
+
+\section{The exact finite-economy adoption problem}
+Let $v$ be the least innovative virtual cost in a randomly selected category, independent of $A_N$, and write $D_N=A_N-v$. Denote the maximal expected adoption fraction in the Bayesian, interim-participation, expected-balance class by $p_N^*$. All allocations, including those contingent on other categories, must obey equation~\eqref{eq:co-budget}. Introduce a uniformly selected category index independent of the reports, and let $x$ be its allocated quantity. For every $h>0$,
+\begin{equation}\E[y]=\E[x]\le\E[(1+D_N/h)x]\le\E[(1+D_N/h)_+].\label{eq:finite-dual}\end{equation}
+The first inequality uses expected financial feasibility; the second uses $0\le x\le1$.
+
+If $\E D_N<0$ and $\Pp(D_N>0)>0$, define $F_N(h)=\E[D_N\one_{\{D_N\ge-h\}}]$. This function starts positive at zero, decreases continuously as increasingly negative values enter the selected set, and is negative for sufficiently large $h$. In the continuous distributions considered here it has a unique root on the relevant support. Select $h_N^*$ so that $F_N(h_N^*)=0$. The threshold rule buys one unit from the cheapest supplier in every category satisfying
+\begin{equation} v_i\le A_N+h_N^*.\label{eq:threshold}\end{equation}
+It releases every incumbent from the resulting fraction $y$ of production. The allocation is nondecreasing in each incumbent's cost report and nonincreasing in each innovative supplier's cost report. Standard envelope payments (or critical-value payments with endpoints normalized to zero utility) make truthful reporting optimal. Specifically, an incumbent's expected payment is $cQ(c)-\int_1^c Q(u)du$; a supplier's expected payment is $cQ(c)+\int_c^{2+\varepsilon_N}Q(u)du$. Monotonicity also permits the corresponding state-contingent envelope payments, which give truthful nonnegative ex-post utilities. Aggregate expected net revenue equals expected virtual surplus, zero by the chosen root. The mechanism may run deficits in particular states.
+
+The threshold rule saturates the pointwise inequality in equation~\eqref{eq:finite-dual} and its financial constraint binds. Consequently,
+\begin{equation}p_N^*=\inf_{h>0}\E[(1+D_N/h)_+].\label{eq:finite-exact}\end{equation}
+If $\E D_N\ge0$, full adoption is implementable with expected balance (the infimum equals one in the limit $h\to\infty$). If $D_N<0$ almost surely, only zero adoption is feasible and the infimum is zero. A mass at zero could be selected at no virtual cost; the continuous nondegenerate distributions here have no such atom. The result is exact for the adoption objective; it is not an assertion that finite-$N$ welfare and adoption always have identical maximizers. Their asymptotic equivalence is proved next.
+
+\section{The competition--coordination frontier}
+Define $s_N=1/\sqrt{3N}$. Suppose
+\begin{equation} \frac{r_Ns_N}{2}\to\kappa\in(0,\infty),\qquad \frac{\varepsilon_N}{s_N}\to b\in\mathbb R.\end{equation}
+The central limit theorem gives $(A_N-1)/s_N\Rightarrow Z\sim\mathcal N(0,1)$. For fixed $t\ge0$,
+\[\Pp(2X_i/s_N>t)=(1-s_Nt/2)^{r_N}\longrightarrow e^{-\kappa t}.\]
+Independence therefore yields
+\begin{equation}D_N/s_N\Rightarrow D=Z-b-E,\qquad E\sim\operatorname{Exp}(\kappa),\quad E\perp Z.\end{equation}
+Here $\operatorname{Exp}(\kappa)$ denotes an exponential distribution with \emph{rate} $\kappa$. The normalized differences have uniformly bounded second moments for fixed positive $\kappa$, by the variance of $A_N$ and the exact first two moments of $X_i$. This establishes uniform integrability.
+
+\begin{theorem}[Exact competition--coordination frontier]\label{thm:frontier}
+In the described critical regime, the optimal expected adoption fraction and optimal incremental welfare fraction both converge to
+\begin{equation}\R(\kappa,b)=\inf_{h>0}\E\left[(1+D/h)_+\right].\label{eq:limitfrontier}\end{equation}
+If $b+1/\kappa\le0$, this limit equals one. Otherwise there is a unique positive $h^*$ with
+\begin{equation}\E[D\one_{\{D\ge-h^*\}}]=0,\qquad \R(\kappa,b)=\Pp(D\ge-h^*).\end{equation}
+The class is Bayesian incentive compatible, interim individually rational, and financially balanced in expectation. The value is also an upper bound for the stricter ex-post class; matching collective no-deficit implementation in the critical regime is not established.
+\end{theorem}
+\begin{proof}
+Rescale $h$ by $s_N$ in equation~\eqref{eq:finite-exact}. For each fixed positive normalized threshold, weak convergence and uniform integrability give convergence of the dual objective. Taking the infimum after a fixed-threshold upper bound proves the limiting upper bound.
+
+For $\E D<0$, the limiting truncated virtual surplus is positive at $h=0$ and negative for large $h$, with strictly decreasing continuous dependence on $h>0$ (the density of $D$ is positive everywhere). At any two thresholds bracketing its unique root, convergence of the corresponding truncated expectations follows from uniform integrability and continuity of the distribution. Thus the roots of the finite problems converge to $h^*$, and their adoption probabilities converge to $\Pp(D\ge-h^*)$. Alternatively, a threshold with strictly positive limiting truncated surplus is feasible for all large $N$ and can approach the root from below. If $\E D\ge0$, every sufficiently large finite threshold has strictly positive limiting truncated surplus, even at zero mean, because truncating the negative tail raises the expectation. Taking the threshold to infinity gives adoption converging to one.
+
+For the welfare claim, write $\overline C_N=N^{-1}\sum_i C_i$. The normalized incremental welfare is at most $(\overline C_N-1-\varepsilon_N)y$ in every realization. Its expectation is bounded above by $\tfrac12\E[y]+o(1)$ since $\E|\overline C_N-1.5|=O(N^{-1/2})$ and $\varepsilon_N\to0$. Threshold procurement uses the cheapest supplier, so its normalized welfare is $\E[(\overline C_N-1-\varepsilon_N)y-N^{-1}\sum_iX_i x_i]$; the last term in absolute value is at most $1/(r+1)=o(1)$. Hence its real surplus equals $\tfrac12\E[y]+o(1)$. Full cheapest-supplier procurement and the upper bound show $W_N^*/N\to1/2$. Dividing proves equality of the limiting optimal adoption and welfare fractions.
+\end{proof}
+
+\section{The exact subcritical constant}
+Now let $\varepsilon_N=0$, $r_N\to\infty$, and $r_N/\sqrt N\to0$. Set $\kappa_N=r_Ns_N/2$ and $Z_N=(A_N-1)/s_N$. Conditional on $Z_N=z$, the normalized innovative minimum $T_N=2X_i/s_N$ has distribution function
+\[F_{T_N}(t)=1-(1-s_Nt/2)^{r_N}\quad(0\le t\le2/s_N).\]
+For fixed $t\ge0$, $F_{T_N}(t)/\kappa_N\to t$. The bound $F_{T_N}(t)\le\min(1,\kappa_Nt)$ follows from a union bound. Its density divided by $\kappa_N$ converges to one on bounded subsets of the nonnegative real line. The $Z_N$ have uniformly sub-Gaussian tails by Hoeffding's inequality. These bounds justify taking limits of the integrals below after division by $\kappa_N$.
+
+For a fixed normalized threshold $h\ge0$, the selection rule is $T_N\le(Z_N+h)_+$. Its adoption probability $p_N(h)$ and normalized selected virtual surplus $V_N(h)$ satisfy
+\begin{align}
+\frac{p_N(h)}{\kappa_N}&\to\E[(Z+h)_+]=\varphi(h)+h\Phi(h),\\
+\frac{V_N(h)}{\kappa_N}&\to\E\left[\one_{\{Z\ge-h\}}\int_0^{Z+h}(Z-t)\,dt\right]\\
+&=\frac12\E[(Z^2-h^2)\one_{\{Z\ge-h\}}].
+\end{align}
+Here $V_N(h)=\E[(Z_N-T_N)\one_{\{Z_N-T_N\ge-h\}}]$, and $\Phi,\varphi$ denote the standard normal distribution and density. Integrating $z^2\varphi(z)$ gives the root equation
+\begin{equation}(1-h^2)\Phi(h)=h\varphi(h).\label{eq:sharp-root}\end{equation}
+The left minus right has derivative $-2h\Phi(h)<0$ for $h>0$, starts at $1/2$, and is negative at $h=1$. Its unique root is $h_0\simeq0.83992368$. Bracketing this root with fixed thresholds and using the convergent signed surplus integrals proves that the optimal normalized finite thresholds converge to $h_0$. Monotonicity of $p_N(h)$ then sandwiches the rescaled optimal adoption probabilities at the same limit.
+
+\begin{theorem}[Sharp subcritical scaling]\label{thm:sharp}
+For identical cost distributions and $1\ll r_N\ll\sqrt N$, in the expected-budget class,
+\begin{equation}p_N^*\sim c_*\frac{r_N}{\sqrt N},\qquad c_*=\frac{\varphi(h_0)+h_0\Phi(h_0)}{2\sqrt3}\simeq0.27479023.\end{equation}
+The same leading coefficient applies to the maximal incremental welfare fraction.
+\end{theorem}
+\begin{proof}
+The adoption claim follows from the preceding root and selection-probability limits. To see that the leading welfare constant is the same, the upper welfare bound is $W_N/N\le\tfrac12 p_N^*+O(s_N)$ for every institution. For the threshold rule, selected $X_i$ are bounded by $s_N(Z_N+h_N)_+/2$ on the selection event; hence the normalized expected extra innovative cost is $O(s_N)$, not merely $O(1/r_N)$. The incumbent mean fluctuation also contributes at most $O(s_N)$. Both errors are $o(p_N^*)$ because $r_N\to\infty$. Thus the threshold rule realizes $W_N/N=\tfrac12p_N^*+o(p_N^*)$. Since $W_N^*/N\to1/2$, the coefficient is preserved.
+\end{proof}
+
+For comparison, the simpler nonnegative-virtual-surplus threshold $v_i\le A_N$ has asymptotic adoption $r_N/[2\sqrt{6\pi N}]\simeq0.11516r_N/\sqrt N$. A cruder upper bound $p_N^*\le r_N/(2\sqrt{3N})\simeq0.28868r_N/\sqrt N$ follows from the dual bound at $h=1$: the density of the normalized minimum is at most $\kappa_N$, and $\E(Z_N+h)_+^2\le1+h^2$. Theorem~\ref{thm:sharp} replaces these two bounds with the exact constant. In this subcritical regime the full frontier still permits vanishing efficiency despite a nonvanishing physical advantage per unit.
+
+\section{Numerical interpretation}
+For $b=0$, equation~\eqref{eq:limitfrontier} gives the following values. For reproducibility, condition on the Gaussian realization $Z=z$. Put $u=z-b+h$ and $P(u)=1-e^{-\kappa u}$ for $u>0$. Then
+\begin{align}
+\Pp(D\ge-h)&=\int_{b-h}^\infty\varphi(z)P(z-b+h)\,dz,\\
+\E[D\one_{\{D\ge-h\}}]&=\int_{b-h}^\infty\varphi(z)\left[(z-b)P(u)-\frac{P(u)}\kappa+ue^{-\kappa u}\right]dz.
+\end{align}
+Numerically integrate the second expression, solve its zero by a bracketed root search, and evaluate the first expression at that root. For the table set $\kappa=(r/\sqrt N)/(2\sqrt3)$.
+
+\begin{table}[htbp]\centering\caption{Critical-scale welfare frontier for identical cost distributions ($b=0$). Values are asymptotic theoretical outcomes, not empirical estimates.}\begin{tabular}{@{}lr@{}}\toprule
+Supplier competition relative to coordination size, $r/\sqrt N$ & Maximum limiting welfare \\\midrule
+0.1 & 2.70\%\\
+0.5 & 12.50\%\\
+1 & 22.86\%\\
+2 & 38.81\%\\
+5 & 65.14\%\\
+10 & 81.70\%\\
+20 & 91.49\%\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=.82\linewidth]{coordination.pdf}\caption{The exact Gaussian--exponential welfare frontier at $b=0$ under expected financial balance. Competition must be compared with $\sqrt N$, rather than with population size in isolation.}\end{figure}
+
+When $r=o(\sqrt N)$, adoption vanishes according to Theorem~\ref{thm:sharp}. When $r$ grows proportionally to $\sqrt N$, it converges to a nontrivial value. When $r/\sqrt N\to\infty$ with identical cost distributions, the normalized minimum $2X_i/s_N$ tends to zero in $L^1$ and $D_N/s_N\Rightarrow Z$. Any sufficiently large fixed normalized threshold then has strictly positive limiting selected virtual surplus, and its adoption tends to $\Phi(h)$. Letting $h\to\infty$ proves full limiting adoption in the expected-budget class. The critical frontier thereby describes the transition between the classical holdout setting and effective competitive procurement.
+
+\section{Incorporating contractual flexibility}\label{sec:clauses}
+The preceding model treats incumbent rights as fixed. In practice, contracts may contain termination clauses, predetermined buyout prices, or other arrangements agreed upon before private costs become known. Let a deterministic fraction $u_N$ of incumbent contracts contain an enforceable advance release clause requiring payment $B$ per unit of released obligation, where $1<B<1.5$. The identities of clause holders are fixed independently of their costs. The activation decision must not use their realized private costs. At the date of agreement, the expected incremental utility relative to never releasing the obligation is $(1.5-B)\E[y]\ge0$ if activation is independent of the incumbent's cost. This does not establish consent relative to an alternative contract without the clause; compensation and original contract selection are addressed in Section~\ref{sec:formation}. The clause is binding after costs become known: it does not guarantee ex-post individual rationality for a clause holder. Uncommitted incumbents retain their right to reject renegotiation after learning their costs. These are different participation timings, not a relaxation that is hidden in the proof.
+
+Recoverable financing becomes
+\begin{equation}A_N^f=\frac1N\sum_{i\,\mathrm{locked}}\psi(C_i)+u_NB,\end{equation}
+so
+\[\E[A_N^f]=1+u_N(B-1),\qquad \Var(A_N^f)=\frac{1-u_N}{3N}.\]
+The same expected-financing constraint and threshold characterization apply with $A_N^f$ replacing $A_N$, because clause payments are enforceable and the remaining types remain independent. For a clause holder the class of institutions is the following: the amount collected is the stipulated fee $B$ per released unit, whatever the holder's cost, and no report of the holder is used. Using such reports would not relax the financing constraint, because the amount collected from a holder does not depend on them. Whether an institution could collect more than the stipulated fee from holders with high costs is outside the class considered here. The threshold rule uses no clause holder's private cost. The calculation assumes activation is enforceable and omits any cost of drafting, negotiating, or maintaining the clauses. Sections~\ref{sec:formation}--\ref{sec:design} extend the fixed-clause model to a restricted voluntary original-contracting and costly-design problem.
+
+\section{The contractual-flexibility scaling theorem}
+Suppose $r_N\to\infty$ and $r_N=o(\sqrt N)$. Define the normalized contractual financing margin
+\begin{equation}m_N=r_N[u_N(B-1)-\varepsilon_N]\longrightarrow m.\end{equation}
+Because $r_N/\sqrt N\to0$, the fluctuations of $r_NA_N^f$ around its mean vanish in $L^2$. Since $r_NX_i\Rightarrow Z_0\sim\operatorname{Exp}(1)$,
+\[r_N(A_N^f-v_i)\Rightarrow m-2Z_0.\]
+These variables are uniformly integrable for finite $m$. We can apply equation~\eqref{eq:finite-exact} at this normalization.
+
+\begin{theorem}[Contractual-flexibility frontier]\label{thm:flex}
+The optimal limiting adoption fraction in the expected-budget class is zero for $m\le0$, one for $m\ge2$, and for $0<m<2$ is given by
+\begin{equation}p(m)=1-e^{-z^*},\qquad m(1-e^{-z^*})=2[1-(z^*+1)e^{-z^*}],\label{eq:flex}\end{equation}
+where $z^*>0$ is the unique solution. When $\varepsilon_N\to0$, the same value is the limiting incremental welfare fraction, measured against the complete-information replacement benchmark.
+\end{theorem}
+\begin{proof}
+For $m\le0$, the limiting virtual margin $m-2Z_0$ is strictly negative almost surely; fixed-threshold dual bounds followed by thresholds tending to zero give zero limiting adoption. For $m\ge2$, its mean is nonnegative; truncated thresholds yield full limiting adoption as in Theorem~\ref{thm:frontier}. If $0<m<2$, selecting $Z_0\le z^*$ balances the limiting expected virtual surplus if and only if
+\[\int_0^{z^*}(m-2z)e^{-z}dz=0.\]
+The conditional mean of $Z_0$ given $Z_0\le z$ increases strictly from zero to one as $z$ increases. Thus the positive solution is unique, and integrating gives equation~\eqref{eq:flex}. The threshold objective converges by uniform integrability and root bracketing, exactly as in the Gaussian--exponential case. The first-best and threshold welfare comparison is unchanged because physical costs and feasibility are unchanged, $\varepsilon_N\to0$, and $r_N\to\infty$. The expected payment identities for locked agents and suppliers remain valid; advance clause holders are bound by their ex-ante agreements.
+\end{proof}
+
+\section{A deficit-free contractual recovery mechanism}
+A simpler, stronger participation and budget result is possible. Charge every uncommitted incumbent one unit per unit released. Since each incumbent costs at least one, voluntary acceptance yields nonnegative realized incremental utility. If any uncommitted incumbent declines, cancel replacement entirely; acceptance weakly dominates rejection, since rejecting yields zero while acceptance cannot yield negative utility. Collect the contractual fee $B$ from the holders of enforceable advance clauses. These clauses were agreed to before private costs were learned and have the participation qualification described in the advance-clause model. Total financing per unit of replacement is
+\begin{equation}P_N=1+u_N(B-1).\end{equation}
+For every innovative category, run a reverse second-price auction with reserve $P_N$. Purchase only if a supplier qualifies, paying the lesser of the second-lowest bid and the reserve. For each realized procurement fraction $y$, total collected revenue is $NP_Ny$, and total supplier payments do not exceed $NP_Ny$. There is no financial deficit in any state. Supplier procurement is dominant-strategy truthful and ex-post individually rational; the acceptance decisions of locked incumbents are also ex-post individually rational under the stated gate. Clause holders' participation is ex-ante voluntary, not ex-post voluntary.
+
+Write $t_N=P_N-1-\varepsilon_N$, the margin over the innovative cost floor. When $0\le t_N\le1$, the expected fraction purchased, conditional on the weakly dominant acceptance decisions, is
+\[1-(1-t_N)^{r_N}.\]
+For $t_N<0$ it is zero and for $t_N\ge1$ it is one. Hence if $m_N=r_N t_N\to m>0$ the limiting adoption fraction is $1-e^{-m}$. If $m_N\to\infty$, the fraction approaches one. This is a first constructive lower bound under a strict state-by-state financial requirement. The sequential mechanism below closes its asymptotic gap to the expected-budget optimum.
+
+\section{An optimal self-financing procurement institution}\label{sec:self-finance}
+The previous reserve mechanism treats each category's budget separately. An institution need not do so: successful purchases can generate funds for later purchases within the same realized project. The following result establishes asymptotic optimality under the stronger financial restriction without relying on funds from other states of the economy.
+
+\begin{theorem}[Deficit-free optimality with advance clauses]\label{thm:df}
+Maintain the fixed-clause model of Theorem~\ref{thm:flex}, with $r_N\to\infty$, $r_N=o(\sqrt N)$, and $m_N=r_N[u_N(B-1)-\varepsilon_N]\to m$. Assume that incremental releases and associated fees can be settled as each input is purchased, that realized surpluses can be retained within the project, and that each innovative supplier participates in only one category with no later payoff. Then, within the class of institutions of Section~\ref{sec:clauses}, the optimal limiting adoption fraction with no financial deficit in any state equals $p(m)$ in equation~\eqref{eq:flex}. It is attained asymptotically by sequential reserve-price reverse auctions that are dominant-strategy truthful for innovative suppliers and ex-post individually rational for them and for uncommitted incumbents. Clause holders remain bound by ex-ante agreements. When $\varepsilon_N\to0$, the same frontier gives the limiting incremental welfare ratio. No outside subsidy or borrowing is needed for the project.
+\end{theorem}
+
+The proof occupies the next three subsections; the last subsection collects the incentive and participation properties.
+
+\subsection{Deterministic financing benchmark}
+The simple incumbent release contract in the preceding section supplies deterministic financing $P_N=1+u_N(B-1)$ per unit of input purchased. Write $c_{0,N}=1+\varepsilon_N$. For a normalized reserve $z\ge0$, run a reverse second-price auction with reserve $R_N(z)=c_{0,N}+z/r_N$ (truncate at the top of the cost support if needed). The purchase probability for $0\le z\le r_N$ is $1-(1-z/r_N)^{r_N}$. If the category is purchased, let its winning payment be $T_i$; otherwise take its contribution to the account as zero. The normalized surplus increment is
+\begin{equation} I_i(z)=r_N(P_N-T_i)\one_{\{\text{purchase}\}}.\end{equation}
+For fixed $z$ and all sufficiently large $N$, this is bounded between $\min(0,m_N-z)$ and $\max(0,m_N)$. By the procurement payment identity for the auction, writing $Z_N=r_NX_i$,
+\begin{align} F_N(z)&=\E[I_i(z)]\\
+&=\E[(m_N-2Z_N)\one_{\{Z_N\le z\}}]\\
+&\longrightarrow F_m(z)=m(1-e^{-z})-2[1-(z+1)e^{-z}].\label{eq:auction-drift}
+\end{align}
+Although the actual auction pays a critical value rather than the virtual cost, the displayed expectation is exact. At a fixed deterministic reserve the increments for distinct categories are independent. For $0<m<2$, $F_m(z)>0$ when $0<z<z^*(m)$, and $F_m(z^*)=0$. For $m\ge2$, $F_m(z)>0$ for every finite $z>0$. The positive root from Theorem~\ref{thm:flex} is the maximal admissible reserve in the limit when $0<m<2$.
+
+\subsection{Sequential mechanism and its financial invariant}
+At the outset offer each uncommitted incumbent a binding release fee of one per unit released; if any declines, cancel the project. Accepting is weakly dominant because the incumbent's physical cost is at least one and acceptance can never produce negative utility. The advance clauses have the previously specified binding terms. Thus each completed purchase generates $P_N$ units of revenue through proportional release from all incumbents. Settlement is simultaneous with procurement; the mechanism does not require payment of supplier costs before the associated fee is available.
+
+Let the internal account initially be zero. For the first $L_N=\lceil C\sqrt{N\log N}\rceil$ categories (or all categories if this exceeds $N$), use the seed reserve $R_N(m_N/2)$ for $m_N>0$. Each successful seed auction generates at least $m_N/(2r_N)$ of realized surplus. After seeding, set a target reserve $R_N(z)$ with nonnegative expected normalized drift. If the available account balance is at least $(R_N(z)-P_N)_+$, use the target reserve; otherwise use the seed reserve. The target is chosen before bids in that category are observed. For $m_N\le0$, the zero-purchase mechanism is always available.
+
+Let $S_i$ be the unnormalized account after category $i$. In case of a purchase, $S_i=S_{i-1}+P_N-T_i$, and otherwise $S_i=S_{i-1}$. The winning payment is at most the reserve set before bidding. Since an auction with reserve $R$ is authorized only if $S_{i-1}\ge(R-P_N)_+$, induction establishes
+\begin{equation}S_i\ge0\quad\text{for every category and every sequence of bids}.\label{eq:account}
+\end{equation}
+The seed reserve is itself always affordable. No outcome, including an unlikely series of high bids, causes a deficit. Remaining surplus need not be refunded to innovative suppliers; in particular, their payoffs must not depend on the later account balance.
+
+\subsection{Concentration and convergence}
+Fix $m>0$ and a finite $z>0$ with $F_m(z)>0$. For large $N$, $m_N$ is bounded above and away from zero, and $F_N(z)\ge0$. In normalized units the seed increment on a successful auction is at least $m_N/2$; the probability of success tends to $1-e^{-m/2}>0$. Seed successes are independent Bernoulli variables. Hoeffding's inequality implies that the normalized seed balance $r_NS_{L_N}$ is at least $c_1 L_N$ except with probability $e^{-c_2 L_N}$, for constants $c_1,c_2>0$.
+
+Couple subsequent auctions to the hypothetical sequence in which every remaining category uses the target reserve, with independent normalized increments $I_i(z)$. These increments have nonnegative mean and are uniformly bounded. For each partial sum of length $j\le N$, Hoeffding's inequality bounds the probability of a downward deviation of size $a>0$ by $\exp(-c_3 a^2/N)$ for some $c_3>0$. A union bound over $j$ shows that the probability that any partial sum falls below $-a$ is at most $N\exp(-c_3a^2/N)$. Take $a=c_1L_N/2$. For large $N$ the remaining half of the seed balance exceeds the maximum possible normalized loss $(z-m_N)_+$ of any one target auction. With $C$ sufficiently large, the probability of exhausting the reserve is $O(N^{-2})$ plus the exponentially small seed failure probability. On the complementary event, the actual mechanism follows the target sequence throughout the post-seed period. This coupling is valid because reserves depend only on past bids and not on the current category's bids.
+
+The expected fraction purchased differs from that of using the target reserve everywhere by at most $L_N/N$ plus the exceptional probability. Therefore the limiting adoption fraction is at least $1-e^{-z}$. For $0<m<2$, take $z\uparrow z^*(m)$ after the population limit. For $m\ge2$, let $z\to\infty$ after the population limit; fixed finite reserves then have strictly positive drift even at $m=2$. For $m\le0$, the expected-budget upper bound is zero in the limit. This argument, or a diagonal choice of reserves, proves the lower bound $p(m)$ in all cases. The expected-budget frontier is an upper bound on any deficit-free mechanism, proving Theorem~\ref{thm:df}. The welfare conclusion follows from the welfare comparison in the proofs of Theorems~\ref{thm:frontier} and~\ref{thm:sharp}, which uses only physical costs and feasibility. \qed
+
+\subsection{Incentives and participation}
+For each innovative supplier, its own auction reserve is predetermined by the past. The supplier participates only in its own reverse second-price auction and receives no residual claim on later purchases or later account surpluses. Truthful bidding is therefore a dominant strategy, conditional on every past history. A truthful winner receives at least its own cost; a loser receives and incurs nothing. Uncommitted incumbents need not reveal private costs: the binding offer of a unit release fee of one yields nonnegative utility for any realized release. Refusal cancels replacement. Accepting therefore weakly dominates refusal. As in the earlier mechanism, clause holders voluntarily contracted before costs became known but can be worse off in individual realized states. This is not ex-post voluntary participation for clause holders, nor an equilibrium proof of the initial choice of clauses. The analysis assumes enforceable consent and payments, independent types, disjoint supplier categories, and no collusive coordination or side payments.
+
+\section{A quantitative implementation gap}\label{sec:gap}
+Let $p_N^0$ be the exact finite-population adoption optimum when financing per purchased unit is the deterministic amount $P_N$. Let $p_N^{\mathrm{DF}}$ denote the best adoption in the stricter class from Theorem~\ref{thm:df}, and $p_N^*$ the optimum in the larger expected-budget class permitting recovery of locked incumbents' private information. Suppose $m_N$ remains in a compact subset of $(0,2)$ and $r_N\to\infty$.
+
+\begin{proposition}[Rate of deficit-free implementation]\label{prop:gap}
+Under these conditions, for sufficiently large $N$,
+\begin{equation}0\le p_N^*-p_N^{\mathrm{DF}}\le C_4\left(\frac{r_N^2}{N}+\sqrt{\frac{\log N}{N}}\right).\label{eq:gap}
+\end{equation}
+The constant may depend on the compact margin interval and the model parameters. This is an adoption bound; welfare ratios coincide asymptotically under $\varepsilon_N\to0$, rather than necessarily sharing this exact finite-size error bound.
+\end{proposition}
+\begin{proof}
+In the deterministic benchmark, normalized net virtual value is $m_N-2Z_N$. For $m_N$ in a compact subset of $(0,2)$ and all large $r_N$, its mean is negative and its positive tail nonempty. Let $z_N$ be the unique positive root of $F_N(z_N)=0$. The threshold rule of equation~\eqref{eq:finite-exact} attains $p_N^0=\Pp(Z_N\le z_N)$. Root bracketing, or uniform convergence of the truncated exponential integrals on compact reserve intervals, shows that $z_N$ stays bounded and that $h_N=2z_N-m_N$ is bounded away from zero: at a nonzero financial root, $z_N>m_N/2$, and the limiting roots vary continuously on the compact margin interval. Use $z_N$ as the target reserve in the sequential construction. Its drift is exactly zero, and the preceding concentration estimates apply uniformly. Thus
+\[p_N^{\mathrm{DF}}\ge p_N^0-O\left(\sqrt{\log N/N}\right).\]
+
+To bound the benefit of using the locked incumbents' private information, write $T_N=r_N(A_N^f-P_N)$, with $\E T_N=0$ and $\E T_N^2=r_N^2(1-u_N)/(3N)$. It is independent of $Z_N$. The expected-budget dual gives
+\[p_N^*\le \E\left[\left(1+\frac{m_N-2Z_N+T_N}{h_N}\right)_+\right].\]
+Let $f_N(t)=\E[(1+(m_N-2Z_N+t)/h_N)_+]$, where expectation is over $Z_N$. The density of $2Z_N$ on $[0,2r_N]$ is $\tfrac12(1-w/(2r_N))^{r_N-1}$ and is bounded by $1/2$. Consequently the derivative of $f_N$ is globally Lipschitz with constant at most $1/(2h_N)$ (the derivative exists by continuity of the distribution). For every real $t$, integration of this derivative gives
+\[f_N(t)\le f_N(0)+f_N'(0)t+\frac{t^2}{4h_N}.\]
+Taking expectations removes the linear term. The deterministic optimum satisfies $f_N(0)=p_N^0$ by dual equality. Hence $p_N^*\le p_N^0+O(r_N^2/N)$. Combining the inequalities proves the claimed gap. The lower inequality holds because the deficit-free class is contained in the expected-budget class.
+\end{proof}
+
+\section{The critical scale of institutional flexibility}
+For identical cost distributions, $\varepsilon_N=0$ and $m_N=r_Nu_N(B-1)$. In the subcritical competition environment $r_N=o(\sqrt N)$, the results above give the optimal limiting frontier within the stipulated classes:
+\begin{enumerate}
+\item If $u_N=o(1/r_N)$, welfare collapse persists, even in the expected-budget class.
+\item If $u_N\sim c/r_N$ for fixed $c>0$, the fraction $p(c(B-1))$ is attainable without deficits by Theorem~\ref{thm:df}.
+\item If $u_N\sim c/r_N$ with $c(B-1)\ge2$, full limiting efficiency is attainable without deficits. When $u_N\gg1/r_N$, the simple reserve mechanism also approaches full efficiency.
+\end{enumerate}
+The threshold constant for asymptotically full adoption is therefore $u_N\sim 2/[r_N(B-1)]$; at this scale the frontier already equals one. Integer rounding of the number of clause holders is negligible since $r_N/N\to0$. The conclusion refers to fixed enforceable clauses, not necessarily those chosen by an equilibrium contracting process. For $B=1.25$, the critical proportion is approximately $8/r_N$.
+
+\begin{table}[htbp]\centering\caption{Contractual flexibility: the simple reserve mechanism and the sequential mechanism, both free of deficits, in the subcritical regime. These are limiting adoption fractions (also welfare fractions if $\varepsilon_N\to0$).}\begin{tabular}{@{}lrr@{}}\toprule
+Normalized margin $m$ & Simple reserve & Sequential optimum \\\midrule
+$0.5$ & $39.35\%$ & $42.32\%$\\
+$1$ & $63.21\%$ & $71.53\%$\\
+$1.5$ & $77.69\%$ & $90.34\%$\\
+$2$ & $86.47\%$ & $100.00\%$\\\bottomrule\end{tabular}\end{table}
+
+\begin{figure}[htbp]\centering\includegraphics[width=.82\linewidth]{flexibility.pdf}\caption{Advance contractual flexibility in the subcritical competition regime. The solid curve is the optimal limiting adoption fraction, also attained by a self-financing sequential mechanism under the stated participation timing. The dashed curve is the simpler per-category reserve mechanism.}\end{figure}
+
+\begin{table}[htbp]\centering\caption{Illustrative clause threshold with $B=1.25$ and identical distributions. These are asymptotic scaling illustrations, not finite-economy guarantees.}\begin{tabular}{@{}rr@{}}\toprule
+Suppliers per category $r$ & Critical clause share $8/r$ \\\midrule
+100 & $8.00\%$\\
+200 & $4.00\%$\\
+500 & $1.60\%$\\
+1,000 & $0.80\%$\\
+10,000 & $0.08\%$\\\bottomrule\end{tabular}\end{table}
+
+\section{Voluntary initial contracts and compensation}\label{sec:formation}
+The preceding analysis takes the allocation of contractual rights as given. We now endogenize the fraction of contracts containing stipulated release terms in a restricted original-contracting environment. The distinction between initial contracting and later amendments is fundamental. An incumbent who is already entitled to the original locked contract, and whose signing decision does not change the distribution of replacement, loses $(B-1)\E[y]$ by accepting a new release fee $B>1$ instead of one. Compensation for such an amendment can absorb the extra replacement revenue. This is not a general impossibility of voluntary amendments, since the signing decision may change adoption and other benefits. It does explain why the initial allocation of rights matters.
+
+\subsection{Timing and financial boundaries}
+At date zero a manufacturer selects which original contracts will carry a stipulated release clause, and offers binding production contracts to risk-neutral incumbents with common prior $C_i\sim U[1,2]$ and outside option $\bar U_i\ge0$. Original payments can be adjusted. Costs are not yet known. At date one incumbents learn their private costs and new suppliers enter or become available. At date two the parties implement the replacement mechanism. Normal output is always produced: replacement reduces every incumbent's remaining obligation by the same share $y$. The manufacturer can commit at date zero to the specified replacement rules. Clause terms are enforceable without subsequent consent; locked incumbents retain their interim right to refuse release. In the constructive mechanism their fee is one, and the allocation is independent of all incumbent costs. The manufacturer chooses identities of clause holders independently of the costs. The contractual fee $B\in(1,1.5)$ is fixed; more general menus, private pre-contract information, limited liability and strategic competition for original contracts are not modeled.
+
+Write $\mu=\E C_i=1.5$, and $b_i=1$ for a locked contract or $b_i=B$ for a clause contract. An original payment $P_i$ covers the full production obligation. When a fraction $y$ is released, the payment falls by $b_i y$, so the effective retained payment is $P_i-b_i y$. Denote expected adoption by $p=\E[y]$. The manufacturer and incumbent can settle the reduction in payments as each purchase is completed, as required by Theorem~\ref{thm:df}. In particular, the reduction in the original payment can be netted against the obligation rather than requiring a cash payment from a supplier before receiving its compensation.
+
+The original contract and drafting expenditures belong to the original business budget. The replacement project has its own financial constraint: only realized incremental release payments and retained replacement receipts finance innovative procurement. The original contract payments and unrelated initial contracting gains are not additional replacement-project funds. This is a substantive restriction, not an implication of rationality. A manufacturer with unrestricted access to its original business budget or complete contingent contracts may achieve more than the frontier derived here.
+
+\begin{proposition}[Compensation neutrality under initial contracting]\label{prop:neutrality}
+Under the independent-adoption construction just described, the original payment
+\begin{equation}P_i=\mu+\bar U_i-(\mu-b_i)p\label{eq:original-payment}\end{equation}
+satisfies the incumbent's ex-ante participation constraint with equality. Its expected net payment after release is
+\begin{equation}\E[P_i-b_i y]=\mu(1-p)+\bar U_i.\label{eq:neutrality}\end{equation}
+Thus conditional on a given adoption distribution, compensation for a higher release fee changes the timing and state-contingency of transfers, not their expected net amount. For a specified design and an enforceable offered contract, this implements voluntary original participation; it does not establish an equilibrium of unrestricted bargaining over all possible contracts.
+\end{proposition}
+\begin{proof}
+The incumbent's total utility is $P_i-b_i y-C_i(1-y)$. Since $y$ is independent of $C_i$ under the specified procurement and acceptance decisions,
+\[\E[U_i]=P_i-\mu+(\mu-b_i)p.\]
+Equation~\eqref{eq:original-payment} sets this expression equal to $\bar U_i$. Subtracting $b_i p$ yields equation~\eqref{eq:neutrality}. Holding $p$ and the outside option fixed, the clause contract has an original payment premium of $(B-1)p$. This premium is fully included in the accounting. With $B\le\mu$ and $\bar U_i\ge0$, the retained payment for a full release, $P_i-b_i=(\mu-b_i)(1-p)+\bar U_i$, is nonnegative. Strict original acceptance can be induced with arbitrarily small additional compensation if desired. Later participation is different: the locked incumbent's incremental release utility is $(C_i-1)y\ge0$, while the clause holder is bound even when $(C_i-B)y<0$.
+\end{proof}
+
+\begin{table}[htbp]\centering\caption{Original-contract compensation with $B=1.25$, $p=0.8$, and outside option zero. The equality of expected net payments compares contracts at the same adoption probability.}\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Locked & Advance clause\\\midrule
+Original payment $P_i$ & 1.10 & 1.30\\
+Release fee $b_i$ & 1.00 & 1.25\\
+Expected payment reduction $b_i p$ & 0.80 & 1.00\\
+Expected net manufacturer payment & 0.30 & 0.30\\
+Expected incumbent physical cost & 0.30 & 0.30\\
+Expected incumbent utility & 0.00 & 0.00\\\bottomrule\end{tabular}\end{table}
+
+\subsection{The manufacturer's incentive to select clauses}
+Let $T_N$ be total innovative procurement payments. Relative to the no-replacement original-contract baseline with payments $\mu+\bar U_i$, the expected gross reduction in the manufacturer's expenditure under equation~\eqref{eq:original-payment} is
+\begin{equation}N\mu p-\E[T_N].\label{eq:buyer-profit}\end{equation}
+The initial premium is already included. For identical incumbent and innovative cost distributions, under the sequential construction with bounded normalized target reserves, innovative payments per purchased unit lie between one and $1+O(1/r_N)$; thus $\E[T_N]/N=p+o(1)$. The manufacturer's expected gross benefit per incumbent converges to $p/2$. For margins permitting limiting full adoption, use fixed finite reserves and then a diagonal sequence of increasing reserves with $z/r_N\to0$. This retains the same payment limit. An original-contract offer with binding clauses can therefore be privately attractive, rather than merely a hypothetical intervention by a planner.
+
+The corresponding upper bound holds over the stipulated class of original designs and subsequent mechanisms even if adoption depends on locked incumbent reports. Summing the ex-ante participation constraints bounds expected buyer savings from incumbent payments by $\E[\sum_i C_i y]$; innovative participation bounds payments below by physical costs. The absolute difference between $\E[N^{-1}\sum_i C_i y]$ and $\mu\E[y]$ is at most $\sqrt{\Var(N^{-1}\sum_i C_i)}=1/\sqrt{12N}$, because $0\le y\le1$. Since innovative costs are at least one, the limiting gross benefit cannot exceed $p/2$. Theorem~\ref{thm:flex} supplies the corresponding upper bound on adoption under the fixed-clause replacement-project financing restriction. The construction matches both limits. This argument is about a manufacturer choosing a design and offering original contracts, not a universal decentralized contract-market equilibrium.
+
+\section{Optimal costly initial contract design}\label{sec:design}
+Introducing a stipulated clause can require real resources: legal drafting, verification, monitoring, or contract-specific enforcement infrastructure. That writing contractual terms is costly, and that optimal contracts are incomplete for that reason, is an established theme (Battigalli and Maggi~\cite{BM02}); the critical cost derived below is a specific quantitative instance of it. Let $K_N\ge0$ denote the resource cost per such contract; it is paid at date zero and is separate from transfer payments. Total design expenditure is $NK_Nu_N$. In this section maintain identical distributions ($\varepsilon_N=0$), $r_N\to\infty$, $r_N=o(\sqrt N)$, fixed $B\in(1,1.5)$, and a choice of a deterministic number of clause holders. Write
+\[m_N=r_Nu_N(B-1),\qquad K_N/r_N\longrightarrow k\ge0.\]
+For bounded $m_N\to m$, the optimal replacement-project adoption fraction is $p(m)$, from Theorems~\ref{thm:flex} and \ref{thm:df}. The original-contract compensation identity and innovative payment bound give limiting manufacturer benefit, net of real design expenditures, equal to
+\begin{equation}J_k(m)=\frac12p(m)-\frac{k}{B-1}m.\label{eq:design-objective}\end{equation}
+The limiting resource surplus has the same expression because the construction extracts incumbent surplus at the original contracting date and innovative informational rents per unit vanish. This is incremental net welfare relative to the no-replacement baseline with no clause-design cost. The upper bound for the restricted design class follows from the participation and adoption bounds just established.
+
+\subsection{The inverse frontier and its curvature}
+For $0<m<2$, put $p=1-e^{-z^*}$ in equation~\eqref{eq:flex}. Then the normalized contractual requirement for adoption $p$ is
+\begin{equation}m(p)=2\left[1+\frac{(1-p)\ln(1-p)}p\right],\quad 0<p<1,\label{eq:inverse-design}\end{equation}
+with continuous endpoint values $m(0)=0$ and $m(1)=2$. Expanding $\ln(1-p)$ gives
+\[m(p)=2\sum_{j=1}^{\infty}\frac{p^j}{j(j+1)}.\]
+The coefficients are positive, so the function is strictly increasing and strictly convex on $(0,1)$. Direct differentiation gives
+\begin{equation}m'(p)=\frac{2[-\ln(1-p)-p]}{p^2},\qquad m'(0^+)=1,\quad m'(1^-)=+\infty.\label{eq:design-derivative}\end{equation}
+Consequently the inverse $p(m)$ is strictly concave and increasing on $(0,2)$, with $p'(0^+)=1$ and $p'(2^-)=0$.
+
+\begin{theorem}[Optimal initial contract design]\label{thm:design}
+In the stipulated original-contracting environment, let $K_N/r_N\to k$ and keep the release fee $B$ fixed. The maximum limiting net benefit per incumbent is
+\begin{equation}\max_{0\le m\le2}\left\{\frac12p(m)-\frac{k}{B-1}m\right\}.\label{eq:design-opt}\end{equation}
+Define $k_c=(B-1)/2$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item If $k=0$, choosing $m_N\to2$ achieves full limiting adoption and net benefit $1/2$. Other designs may also achieve this gross limit; no uniqueness is asserted.
+\item If $0<k<k_c$, the unique limiting optimal margin is $m^*=m(p^*)\in(0,2)$, where $p^*\in(0,1)$ solves
+\begin{equation}\frac{2[-\ln(1-p^*)-p^*]}{(p^*)^2}=\frac{B-1}{2k}.\label{eq:design-root}\end{equation}
+The clause share is asymptotically $m^*/[r_N(B-1)]$.
+\item If $k\ge k_c$, zero normalized design and zero limiting adoption maximize the limiting net benefit, which is zero. This is not a claim that finite economies can never benefit from a few clauses.
+\end{enumerate}
+The constructive limit uses ex-ante voluntary original contracts and procurement with no replacement-stage deficit in any state. Clause holders do not have ex-post refusal rights, and the original design costs are not financed by the replacement account.
+\end{theorem}
+\begin{proof}
+For each fixed $m\in[0,2]$, choose the integer number of clauses nearest $Nm/[r_N(B-1)]$. The rounding error in normalized margin is at most $r_N(B-1)/N=o(1)$. Theorem~\ref{thm:df} and Proposition~\ref{prop:neutrality} then implement the value in equation~\eqref{eq:design-objective}. The design expense converges to $km/(B-1)$. For the upper bound, use the preceding gross-benefit bound and Theorem~\ref{thm:flex} on every convergent subsequence with bounded margins. If $k>0$, unbounded margins yield unbounded per-capita design expense along that subsequence, while gross benefit is bounded; such sequences cannot be optimal relative to the zero design. Margins above two cannot improve limiting adoption over one and cost more than two. If $k=0$, gross benefit is at most $1/2$, which the choice $m=2$ attains with vanishing design cost. Thus the limit is the maximum in equation~\eqref{eq:design-opt}.
+
+For $k>0$, equivalently maximize $p/2-km(p)/(B-1)$ over $[0,1]$. Strict convexity of $m(p)$ makes this objective strictly concave. Its right derivative at zero is $1/2-k/(B-1)$, and its left derivative at one is negative and unbounded. If $k\ge k_c$ it has its unique maximum at zero. Otherwise the unique interior first-order condition is equation~\eqref{eq:design-root}. This proves all cases.
+\end{proof}
+
+\begin{table}[htbp]\centering\caption{Optimal original contract design at $B=1.25$ (critical cost $k_c=0.125$). Values are limiting theoretical quantities, not estimates of real contracting costs.}\begin{tabular}{@{}rrrr@{}}\toprule
+$k$ & Optimal adoption & Optimal $m$ & Net benefit / incumbent\\\midrule
+0.0000 & 100.00\% & 2.000 & 0.5000\\
+0.0250 & 96.23\% & 1.743 & 0.3068\\
+0.0625 & 68.38\% & 0.935 & 0.1081\\
+0.1000 & 29.16\% & 0.325 & 0.0158\\
+0.1250 & 0.00\% & 0.000 & 0.0000\\
+0.1500 & 0.00\% & 0.000 & 0.0000\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=.82\linewidth]{design.pdf}\caption{Optimal adoption and net benefit when initial clauses are costly, for $B=1.25$. The critical normalized cost is $(B-1)/2=0.125$. The costless endpoint uses the smallest sufficient limiting margin $m=2$.}\end{figure}
+
+\subsection{Institutional leverage and interpretation}
+A fixed real cost per clause satisfies $K_N/r_N\to0$ and is therefore asymptotically negligible at the $1/r_N$ clause share. Full recovery requires only a vanishing fraction of clauses in this particular subcritical boundary economy. With a fixed positive normalized cost, by contrast, the optimal adoption fraction may be strictly below one. Competition affects not just purchase prices but the value of scarce contractual coordination capacity.
+
+Let $n=Nu$ be the number of clause contracts and consider the limiting gross-benefit expression $W(n)=\tfrac N2 p(r_N(B-1)n/N)$. Its right derivative at zero is $r_N(B-1)/2$ because $p'(0^+)=1$. This is a derivative of the limiting frontier, not a uniform finite-size marginal-value estimate for adding a single clause. An exact discrete marginal calculation would need tighter control of incumbent fluctuations and the implementation error.
+
+The cost threshold is conditional on identical distributions, a fixed $B$, the subcritical competition regime, the initial participation timing, and the separate replacement-project budget. It is not an empirical statement that a particular legal clause costs a multiple of the number of suppliers. If unrestricted contract menus, subsidy from initial business profits, expiring obligations, or costless complete contingent contracts are permitted, the optimization problem can change; indeed sufficiently complete initial contracts can remove the trap. The result identifies when repair is privately worthwhile within the stipulated design class, rather than proving that decentralized bargaining always chooses this class or its optimal member.
+
+\section{Beyond the square-root competition scale: regular lower tails}\label{sec:weibull}
+The square-root financing scale is established in the public-good literature~\cite{Hellwig03,XX23}. The number of competing innovative suppliers is a different object: its effect on procurement depends on how frequently costs approach their lower endpoint. This section separates these two scales. It extends the uniform-cost model rather than claiming a new central-limit theorem or new extreme-value theory: the Weibull limit for the minimum of independent draws with a regular lower tail is classical~\cite{Gnedenko43,Resnick87}, and Caserta and de Vries~\cite{CdV05} use the corresponding limit for the highest valuations to compute revenue in auctions with many bidders, without a budget constraint or a financing term. What is added here is the combination of that limit with the central-limit financing term. All results continue to concern the same collective-release architecture and restricted replacement-stage budget.
+
+\subsection{General supplier costs and regularity}
+Keep incumbent costs uniform on $[1,2]$, so $A_N$ has mean one and variance $s_N^2=1/(3N)$. For innovative suppliers replace the uniform cost increment by a fixed distribution $F$ on $[0,L]$, $0<L<\infty$. The actual cost is $c_{0,N}+X$, with $c_{0,N}=1+\varepsilon_N$ and $X\sim F$. Independent draws across suppliers and categories remain independent of incumbents. Assume that $F$ is continuous, with positive density $f$ in the interior, and that
+\begin{equation}
+ F(x)\sim a x^\alpha,\qquad f(x)\sim a\alpha x^{\alpha-1}\quad(x\downarrow0),\qquad a,\alpha>0.\label{eq:tail-reg}
+\end{equation}
+Assume also that $g_F(x)=x+F(x)/f(x)$ is strictly increasing and bounded on the support (endpoint values interpreted as limits). These sufficient regularity conditions avoid ironing and integrability issues; the analysis is not a result for arbitrary irregular or unbounded distributions. The increasing virtual cost ensures that selection of the lowest actual cost also selects the lowest virtual cost. Write
+\[\beta=1+\frac1\alpha,\qquad t_r=(ar)^{-1/\alpha},\qquad X_{(1),r}=\min_{1\le j\le r}X_j.\]
+As $x\downarrow0$, $g_F(x)\sim\beta x$. The supplier's virtual cost is $c_{0,N}+g_F(X)$. These definitions reduce to the preceding uniform model for $a=\alpha=1$, $L=1$, $g_F(x)=2x$.
+
+\begin{proposition}[Lower-tail procurement limit]\label{prop:tail-limit}
+If $r\to\infty$, then
+\begin{equation}\label{eq:weibull-order}
+ \frac{X_{(1),r}}{t_r}\Rightarrow W_\alpha,\qquad
+ \frac{g_F(X_{(1),r})}{t_r}\Rightarrow\beta W_\alpha,\qquad
+ \Pp(W_\alpha>w)=e^{-w^\alpha}\quad(w\ge0).
+\end{equation}
+The first two moments converge in both limits. In particular,
+\[\E[g_F(X_{(1),r})]/t_r\longrightarrow \beta\Gamma(1+1/\alpha).\]
+\end{proposition}
+\begin{proof}
+Independence gives $\Pp(X_{(1),r}>t_rw)=[1-F(t_rw)]^r$. By \eqref{eq:tail-reg}, $rF(t_rw)\to w^\alpha$, proving the first weak limit. For some $x_0>0$, $F(x)\ge(a/2)x^\alpha$ on $[0,x_0]$ and $g_F(x)\le Cx$ there. For $t_rw\le x_0$ the preceding tail is at most $e^{-w^\alpha/2}$. Outside this neighborhood the event has probability at most $(1-F(x_0))^r$ and the two unscaled variables are bounded. These estimates give bounded moments of every fixed positive order for the normalized minima and uniform integrability of their squares. Since $g_F(x)/x\to\beta$, the second weak limit follows, and uniform integrability proves the moment claims. The Weibull moment identity $\E W_\alpha^q=\Gamma(1+q/\alpha)$ follows by substituting $v=w^\alpha$ in the density integral.
+\end{proof}
+
+\subsection{The exact Gaussian--Weibull frontier}
+By the same two-sided envelope identities, \eqref{eq:co-budget} holds with $v_i=c_{0,N}+g_F(X_{(1),r,i})$. The proof of \eqref{eq:finite-exact} is unchanged: the threshold buys from the cheapest qualifying supplier in each category, and is monotone on both sides. The upper endpoint in the procurement envelope is now $c_{0,N}+L$. Thus the exact finite adoption formula depends only on the law of $D_N=A_N-v_i$.
+
+\begin{theorem}[Generalized competition--coordination frontier]\label{thm:weibull}
+Suppose $r_N\to\infty$, $\varepsilon_N/s_N\to b\in\mathbb R$, and
+\begin{equation}\label{eq:kappa-general} \kappa_N=ar_Ns_N^\alpha\longrightarrow\kappa\in(0,\infty).\end{equation}
+Let $Z\sim\mathcal N(0,1)$ independently of $W_\alpha$. The optimal limiting adoption fraction, and the optimal incremental welfare fraction, in the expected-budget class equal
+\begin{equation}\label{eq:weibull-frontier}
+ \R_\alpha(\kappa,b)=\inf_{h>0}\E[(1+D/h)_+],\qquad
+ D=Z-b-\beta\kappa^{-1/\alpha}W_\alpha.
+\end{equation}
+If $b+\beta\kappa^{-1/\alpha}\Gamma(1+1/\alpha)\le0$, the frontier is one. Otherwise its unique finite threshold $h^*>0$ is determined by $\E[D\one_{\{D\ge-h^*\}}]=0$, and the frontier equals $\Pp(D\ge-h^*)$. This frontier is an upper bound for ex-post financial balance; matching ex-post implementation in this critical regime without advance financing remains open.
+\end{theorem}
+\begin{proof}
+By the central limit theorem, $(A_N-1)/s_N\Rightarrow Z$. Proposition~\ref{prop:tail-limit} and $t_{r_N}/s_N=\kappa_N^{-1/\alpha}$ show that $g_F(X_{(1),r_N})/s_N\Rightarrow\beta\kappa^{-1/\alpha}W_\alpha$. The two components are independent; normalized differences converge in distribution and have uniformly integrable first moments. The density of the limiting difference is strictly positive on the real line, by convolution with the normal density. Rescaling the threshold in \eqref{eq:finite-exact} gives the upper bound at every fixed $h>0$. If $\E D<0$, the truncated surplus is positive at zero and decreases continuously to a negative value as $h$ increases. Bracketing its root by two fixed thresholds proves convergence of the finite optima, exactly as in Theorem~\ref{thm:frontier}. If $\E D\ge0$, every fixed finite threshold has strictly positive truncated surplus; thresholds tending to infinity after the population limit yield adoption arbitrarily close to one. The sign of $\E D$ gives the displayed condition.
+
+For welfare, the upper bound is $W_N/N\le\E[(\overline C_N-c_{0,N})y]=\tfrac12\E[y]+o(1)$ uniformly over feasible allocations, since $\E|\overline C_N-1.5|=O(N^{-1/2})$ and $\varepsilon_N\to0$. Under a cheapest-supplier threshold allocation the additional expected real cost per category is at most $\E X_{(1),r_N}=O(t_{r_N})$. Such allocations therefore achieve $W_N/N=\tfrac12\E[y]+o(1)$. Full replacement has limiting first-best surplus per category $1/2$, which also bounds any complete-information allocation from above in the limit. Dividing proves the welfare statement.
+\end{proof}
+
+\textbf{Critical competition.} The balance is between $t_{r_N}$ and $s_N$, not between two population sizes directly. With the incumbent distribution fixed here, the supplier count in \eqref{eq:kappa-general} satisfies
+\begin{equation}r_N\asymp N^{\alpha/2}.\label{eq:general-scale}\end{equation}
+For $\alpha=1$, the general parameter $\kappa=ar_Ns_N^\alpha$ is twice the exponential rate parameter used in Theorem~\ref{thm:frontier}: the virtual increment is $2W_1/\kappa$. Hence the two formulations coincide exactly. The constants depend on $a$, the incumbent variance, and $\alpha$; the power law alone does not specify an actual supplier count for a given economy. For other bounded independent incumbent distributions with regular nonnegative virtual values, a positive limiting physical advantage and mean virtual value equal to the reference cost floor, the same calculation, which we do not write out, replaces $1/\sqrt3$ in $s_N$ by the standard deviation of their virtual values, provided that this standard deviation is finite and positive. We use uniform incumbents in the remaining contractual design proofs to retain the known safe release fee of one.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.82\linewidth]{weibull.pdf}\caption{Illustrative critical-regime frontiers for different supplier lower-tail exponents, with $b=0$ and normalized competition $\kappa=ar_Ns_N^\alpha$. Curves are computed from the truncated virtual-surplus root, not from market data. They compare normalized competition, not the same absolute supplier counts.}\label{fig:weibull}\end{figure}
+
+\subsection{Subcritical and supercritical limits at the boundary}
+At $\varepsilon_N=0$ and with $r_N\to\infty$, if $r_N/N^{\alpha/2}\to0$, then $s_N/t_{r_N}\to0$ and $D_N/t_{r_N}\Rightarrow-\beta W_\alpha$. The fixed-threshold dual bound in \eqref{eq:finite-exact}, followed by $h\downarrow0$, gives $p_N^*\to0$. If $r_N/N^{\alpha/2}\to\infty$, normalized innovative costs vanish in $L^1$ by Proposition~\ref{prop:tail-limit}; $D_N/s_N\Rightarrow Z$. Fixed normalized thresholds have positive truncated limiting surplus, and letting their value grow proves $p_N^*\to1$ under expected balance. These results explicitly concern the zero-drift boundary; a fixed positive or negative cost-floor difference changes the outcome as explained in the earlier uniform model. For $r_N\to\infty$, adoption and welfare fractions differ by $o(1)$ in both limits.
+
+
+\section{The generalized advance-clause recovery frontier}\label{sec:general-flex}
+Retain the stipulated release fee $1<B<1.5$ and a deterministic fraction $u_N$ of initial contracts with clauses, chosen independently of costs. Write $A_N^f$ as in the earlier model; then its mean is $1+u_N(B-1)$ and its variance is $(1-u_N)/(3N)$. Suppose $r_N\to\infty$ and $r_N=o(N^{\alpha/2})$, so $s_N/t_{r_N}\to0$. Define the normalized contractual margin
+\begin{equation}m_N=\frac{u_N(B-1)-\varepsilon_N}{t_{r_N}},\qquad m_N\to m.\label{eq:general-m}\end{equation}
+For the welfare statements assume $\varepsilon_N\to0$. The adoption statements below use only the specified net margin and the cost distributions. The case $\varepsilon_N=0$ gives the cleanest direct design comparison.
+
+\begin{theorem}[Weibull contractual recovery and self-financing implementation]\label{thm:weibull-flex}
+Let $\mu_V=\beta\Gamma(1+1/\alpha)$. In the subcritical competition regime, under the settlement, retention and single-category assumptions of Theorem~\ref{thm:df}, and within the class of institutions of Section~\ref{sec:clauses}, the maximal limiting adoption fraction in both the expected-budget class and the class with no deficit in any state is
+\begin{equation}\label{eq:weibull-flex}
+ p_\alpha(m)=\begin{cases}
+ 0,&m\le0,\\
+ 1-e^{-w_*^\alpha},&0<m<\mu_V,\\
+ 1,&m\ge\mu_V,
+ \end{cases}
+\end{equation}
+where $w_*>0$ is the unique solution to
+\begin{equation}\label{eq:weibull-clause-root}
+ m(1-e^{-w_*^\alpha})=\beta\int_0^{w_*}w\,\alpha w^{\alpha-1}e^{-w^\alpha}\,dw.
+\end{equation}
+The no-deficit lower bound has dominant-strategy truthfulness for innovative suppliers and voluntary participation after costs are known for locked incumbents; clause holders remain bound by their ex-ante agreements. Under $\varepsilon_N\to0$, the same limiting value is the fraction of gross attainable incremental welfare. As in Theorems~\ref{thm:flex} and~\ref{thm:df}, the class is the one in which a clause holder pays the stipulated fee and sends no report, and the no-deficit mechanism attains the frontier asymptotically.
+\end{theorem}
+\begin{proof}
+By the variance bound, $(A_N^f-\E A_N^f)/t_{r_N}\to0$ in $L^2$. The normalized financing difference converges in distribution and has uniformly integrable first moments:
+\[\frac{A_N^f-v_i}{t_{r_N}}\Rightarrow m-\beta W_\alpha.\]
+For $m\le0$, the fixed-threshold dual gives zero in the limit as the threshold tends to zero. For $0<m<\mu_V$, the limiting difference has positive mass of each sign and negative mean. The signed truncated surplus is positive when the threshold only selects positive differences; it crosses zero uniquely as the selected maximum $w$ increases past $m/\beta$. Equivalently, the conditional mean $\beta\E[W_\alpha\mid W_\alpha\le w]$ increases continuously from zero to $\mu_V$. This gives \eqref{eq:weibull-clause-root}. The fixed-threshold dual yields the upper bound; selecting a strictly smaller maximum $w$ gives positive limiting financial slack and is implementable for all sufficiently large $N$ through the monotone envelope rule. For $m\ge\mu_V$, every finite positive $w$ has strictly positive limiting surplus, yielding full adoption by approximation. This proves the expected-budget claim, including equality cases, without interchanging an unbounded optimization and a probability limit.
+
+For the stronger lower bound, set deterministic project receipts per purchase $P_N=1+u_N(B-1)$. Every locked incumbent accepts a fee of one per unit of release; each clause holder pays the stipulated fee $B$. A successful purchase produces one normalized category unit and releases $1/N$ of every incumbent's obligation, so total receipts are $P_N$. For $m>0$, use preliminary reverse second-price auctions with reserve $c_{0,N}+(m/2)t_{r_N}$. For large $N$, $P_N$ exceeds this reserve by at least $(m/4)t_{r_N}$. Qualification probability tends to $1-e^{-(m/2)^\alpha}>0$. Hence the seed phase generates a strictly positive normalized surplus per successful purchase.
+
+For the main phase, choose a fixed positive $w$ such that
+\[F_m(w)=m\Pp(W_\alpha\le w)-\beta\E[W_\alpha\one_{\{W_\alpha\le w\}}]>0.\]
+Conduct reverse second-price auctions at reserve $c_{0,N}+wt_{r_N}$. A winner is selected when $X_{(1),r_N}\le wt_{r_N}$. By the standard procurement revenue identity, the expected winning payment (zero on failure) equals the expected minimum virtual cost times the selection indicator. Thus the expected receipt minus payment, divided by $t_{r_N}$, tends to $F_m(w)>0$. On a successful auction, the normalized net receipts are in $[m_N-w,m_N]$; on failure they are zero. These increments are bounded uniformly for this fixed reserve. The running account is initialized at zero; after $L_N=\lceil C\sqrt{N\log N}\rceil$ preliminary categories, the target reserve is used only if the account covers its largest possible loss $(c_{0,N}+wt_{r_N}-P_N)_+$. Otherwise the conservative reserve is used. All auctions have reserves fixed before current bids.
+
+The proof of Theorem~\ref{thm:df} applies in units of $t_{r_N}$: a binomial concentration bound for seed purchases and a union bound over bounded independent partial sums of hypothetical target-auction increments show that the fallback to the conservative reserve after the seed phase has probability $o(1)$. In detail, the initial normalized balance is at least $cL_N$ with probability $1-e^{-c'L_N}$ for some $c,c'>0$; the chance that any of the at most $N$ subsequent partial sums falls below $-cL_N+O(1)$ is at most $N\exp(-c''L_N^2/N)$ by Hoeffding's inequality, with $C$ chosen sufficiently large. The financial invariant holds for every history, independently of those probability bounds. Consequently, the achieved adoption converges to $1-e^{-w^\alpha}$. Let $w$ approach $w_*$ when $0<m<\mu_V$, or grow without bound after the population limit when $m\ge\mu_V$. Strictly positive drift at each fixed chosen $w$ handles the zero-drift full-adoption boundary by approximation. If $m\le0$, zero allocation attains the upper bound.
+
+Each innovative supplier participates in only its own category, has no claim on the later account, and faces a predetermined reserve; the reverse second-price auction is truthful and individually rational. Locked incumbents benefit weakly for every realized release at fee one, and the signed clause is binding for the others. The account never borrows and only pools receipts across categories of the same realized project. The welfare claim follows from the uniform $o(1)$ comparison in the proof of Theorem~\ref{thm:weibull}.
+\end{proof}
+
+For $\alpha>1$ the frontier $p_\alpha$ is convex near zero, since $p_\alpha(m)\sim m^\alpha$ there, so the restriction to a deterministic number of clause holders is substantive: a random number with the same mean could yield a larger expected adoption. For $\alpha\le1$ the frontier is concave and the restriction is harmless.
+
+For $\varepsilon_N=0$, Theorem~\ref{thm:weibull-flex} identifies the critical initial-design scale $u_N\asymp t_{r_N}$, with the minimum normalized margin for full limiting recovery equal to $\mu_V$. In particular the full-adoption threshold is
+\begin{equation}u_N^{\rm crit}\sim\frac{(1+1/\alpha)\Gamma(1+1/\alpha)}{(B-1)(ar_N)^{1/\alpha}}.\label{eq:general-clause}
+\end{equation}
+Here the threshold is an asymptotic statement: any sequence with $u_N/t_{r_N}\to\mu_V/(B-1)$ suffices, and limits strictly below it cannot attain full adoption. Rounding to the nearest integer number of contracts is negligible since $Nt_{r_N}\gg\sqrt N$ in the subcritical regime. If $\varepsilon_N$ is nonzero at the $t_r$ scale, its contribution must be included in \eqref{eq:general-m}; it is not generally valid to ignore a fixed positive cost gap. The simpler reserve capped at $P_N$ has adoption tending to $1-e^{-m^\alpha}$ for $m>0$, and zero otherwise. Its budget is balanced without accumulating receipts. Sequential pooling within a realized project closes the limiting gap to \eqref{eq:weibull-flex}.
+
+\begin{table}[!htbp]\centering\caption{Distribution-specific scales for $a=1$, with the incumbent law unchanged. The last column is the coefficient $\mu_V$ in the critical margin $u_N(B-1)/t_{r_N}$.}\begin{tabular}{@{}cccc@{}}\toprule
+$\alpha$ & Critical supplier count & Clause scale & $\mu_V$ \\\midrule
+$1/2$ & $N^{1/4}$ & $r_N^{-2}$ & 6.0000 \\
+$1$ & $N^{1/2}$ & $r_N^{-1}$ & 2.0000 \\
+$2$ & $N$ & $r_N^{-1/2}$ & 1.3293 \\
+$3$ & $N^{3/2}$ & $r_N^{-1/3}$ & 1.1906 \\
+$4$ & $N^2$ & $r_N^{-1/4}$ & 1.1330 \\\bottomrule\end{tabular}\end{table}
+
+\subsection{Implications for costly initial contract design}\label{sec:general-design}
+The original-contract compensation identity remains valid: the sequential allocation is independent of every incumbent's private cost, and the original manufacturer can adjust upfront contract payments under the same ex-ante participation and separate-budget assumptions. The innovative expected payment per adopted unit tends to one for each fixed normalized reserve, since both its cost floor and its reserve tend to one. Gross limiting private benefit therefore equals gross limiting resource surplus, $p_\alpha(m)/2$. This observation is conditional on the proposed contract class; it is not a proof that unrestricted initial contracting has the same optimum.
+
+For identical cost floors, normalize the real design cost $K_N$ by $K_Nt_{r_N}\to k\ge0$. At fixed $m$ the proportion of clauses is $u_N\sim mt_{r_N}/(B-1)$. The limiting optimal net benefit per incumbent in the specified contract class is
+\begin{equation}\max_{0\le m\le\mu_V}\left\{\frac12p_\alpha(m)-\frac{k}{B-1}m\right\}.\label{eq:general-design}
+\end{equation}
+For $k>0$, margins tending to infinity have diverging design cost and bounded gross benefit, so cannot be optimal; bounded margins have subsequences to which Theorem~\ref{thm:weibull-flex} applies. For $k=0$, choosing margin $\mu_V$ attains gross limiting first-best welfare with vanishing design expenditure. Thus the optimization follows by upper bounds and matching sequential constructions, including at the boundary. For a fixed ordinary clause cost $K_N=O(1)$, $k=0$ for every $\alpha>0$.
+
+The inverse frontier has an especially simple representation. If $p\in(0,1)$ and $w_p=[-\ln(1-p)]^{1/\alpha}$, then
+\begin{equation}\label{eq:general-inverse}
+ m_\alpha(p)=\frac{\beta}{p}\int_0^{w_p}w\,\alpha w^{\alpha-1}e^{-w^\alpha}\,dw
+ =\frac{\beta}{p}\int_0^p[-\ln(1-v)]^{1/\alpha}\,dv.
+\end{equation}
+The expression extends continuously to $p=0$ and $p=1$, with values $0$ and $\mu_V$. Its small-$p$ behavior is $m_\alpha(p)\sim p^{1/\alpha}$, since $-\ln(1-v)\sim v$ and $\beta\alpha/(\alpha+1)=1$. At $\alpha=1$ it recovers the exact inverse and normalized cost threshold of Theorem~\ref{thm:design}. In other cases the earlier linear marginal-value argument at zero cannot simply be reused.
+
+\begin{proposition}[The distribution changes the cost of initiating recovery]\label{prop:general-design}
+With $k>0$ define $k_c(\alpha)=\frac{B-1}{2}\sup_{0<p\le1}p/m_\alpha(p)$. If $k<k_c(\alpha)$, some positive adoption gives strictly positive limiting net value; if $k>k_c(\alpha)$, zero adoption uniquely maximizes the limiting objective. When $\alpha<1$, the critical cost is infinite; when $\alpha=1$, it is $(B-1)/2$; when $\alpha>1$, it is finite, positive, and attained at an interior positive adoption level. At equality in the last case both zero and at least one positive adoption level maximize net value.
+\end{proposition}
+\begin{proof}
+Rewrite \eqref{eq:general-design} as $p/2-km_\alpha(p)/(B-1)$ on $[0,1]$. The sign for each $p>0$ is determined by $p/m_\alpha(p)$, proving the first claims. Near zero this ratio is asymptotic to $p^{1-1/\alpha}$. It diverges if $\alpha<1$ and tends to zero if $\alpha>1$. For $\alpha=1$ the earlier positive-coefficient series gives $m_1(p)>p$ for $p>0$, with limiting ratio one at zero. For $\alpha>1$, continuity gives a positive maximum on $[0,1]$ after defining the ratio at zero to be zero. Differentiating \eqref{eq:general-inverse} yields $m_\alpha'(p)=\beta w_p/p-m_\alpha(p)/p\to\infty$ as $p\uparrow1$. Therefore $p/m_\alpha(p)$ decreases near one and attains its maximum at an interior point. At the critical cost, the objective is everywhere nonpositive and equals zero at zero and at every maximizing positive ratio. No uniqueness of the interior design is asserted for arbitrary $\alpha$.
+\end{proof}
+
+Numerically, $\sup_{0<p\le1}p/m_\alpha(p)$ is about $0.765$ for $\alpha=2$, attained near $p=0.93$, and about $0.840$ for $\alpha=3$, attained near $p=0.997$. Thus for $\alpha>1$ optimal adoption jumps from zero to a high level as the design cost falls through $k_c(\alpha)$, whereas for $\alpha=1$ it rises continuously from zero.
+
+This additional design comparison shows why the lower tail matters economically beyond the exponent in \eqref{eq:general-scale}. It is a property of the limiting conditional design problem, not a universal statement about the cost of institutions. It does not establish a finite-size rate for general lower tails, an unrestricted contracting equilibrium, or a priority claim over the extreme-value or procurement literature.
+
+\section{Entrepreneurial entry}
+The number of innovative suppliers can be linked to entrepreneurial incentives (this section keeps uniform innovative costs). Suppose entry costs $F_N$ per entrepreneur, and entrants also participate in an independent background procurement market with volume $L_N$ in each category. Background costs are independent of focal-project costs and are uniformly distributed on $[1,2]$. In a reverse second-price auction with $k$ entrants and reserve two, the expected difference between the two lowest costs (or the reserve and lowest cost for $k=1$) is $1/(k+1)$. Symmetry gives expected background profit per entrant
+\[\pi(k)=\frac{L_N}{k(k+1)}.\]
+Free entry therefore implies $k\sim\sqrt{L_N/F_N}$ when that ratio diverges. For a baseline integer scale $r_N$, choose $F_N=1/r_N$ and $L_N=r_N+2$. At $k=r_N$ entry is profitable, and at $r_N+1$ it is not, absent focal-project revenues.
+
+Return here to the original locked-incumbent, interim-participation economy (without advance clauses or initial-contracting transfers). Now permit focal-project profits to influence entry. Any pure entry equilibrium has $k_i\ge r_N$ because entrants can decline the focal project and participate in the independent background market. Let $\Pi_N$ be aggregate expected incremental focal-project profits of innovative suppliers. Since incumbents and the buyer can refuse the project, and it is financially self-sufficient, $\Pi_N\le W_N\le N$ in the symmetric-cost model. Individual entry profitability then implies
+\[F_N\sum_i k_i\le\sum_i\frac{L_N}{k_i+1}+\Pi_N\le N\frac{r_N+2}{r_N+1}+N.\]
+Consequently average entry $\bar k_N=N^{-1}\sum_i k_i\le3r_N$. This does not require the potential focal gains to be negligible compared with entry costs: both can be of order $N$.
+
+For unequal supplier populations, the upper bound needed to show robustness follows directly from the virtual-surplus constraint. With $\varepsilon_N=0$, let $X_i$ be the minimum of $k_i$ independent uniform draws. For $h\ge0$, $\E[(h-2X_i)_+]\le k_i h^2/4$, since $\Pp(2X_i\le t)\le k_it/2$. With multiplier $\tau>0$ and $A_N$ independent of the minima, equation~\eqref{eq:finite-dual} applied to each category gives
+\begin{align}
+\E[y]&\le\frac1N\sum_i\E[(1+\tau(A_N-1-2X_i))_+]\\
+&\le\frac{\bar k_N}{4}\left(\frac\tau{3N}+\frac1\tau\right).
+\end{align}
+Choosing $\tau=\sqrt{3N}$ yields $\E[y]\le\bar k_N/(2\sqrt{3N})$. Thus if background market conditions produce $r_N=o(\sqrt N)$, focal-project profits cannot push any such pure entry equilibrium out of the subcritical regime. In fact $W_N=o(N)$, and if also $r_N\to\infty$ the entry inequality gives $\bar k_N/r_N\to1$. This is a conditional robustness result, not an independent derivation of the baseline growth rate or a proof of existence of pure equilibria for all possible entry environments. The independence and outside-option assumptions are essential; the exact frontier was derived for homogeneous, fixed supplier counts.
+
+\section{Relationship to holdout and contract-remedy theory}\label{sec:literature}
+The robust exponential-collapse case is an application of the large-population bargaining impossibility of Mailath and Postlewaite~\cite{MP90}. The collective contractual structure relates directly to the analysis of complementary rights by Kominers and Weyl~\cite{KW12}; see also Roy Chowdhury and Sengupta~\cite{RCS12} on holdout in bargaining with complementary sellers. Independent modular replacement would remove the collective financing constraint and can achieve full efficiency through a posted fee and a reserve auction as supplier competition grows. That is an established economic lesson, not a new universal market failure. Expiring contracts, complete advance buyout arrangements, observable costs, side benefits, or changing the architecture of production may also eliminate the trap.
+
+\subsection{Established public-good financing scales and revenue regimes}
+Xi and Xie~\cite[Theorem~3]{XX23} derive the square-root order of the largest revenue that can be raised for a public good and the corresponding boundary for the growth of its cost; for the rate they refer to Hellwig~\cite{Hellwig03} and to Kleinberg and Yuan~\cite{KY13}. If the cost grows faster than the square-root scale, the probability of provision under any incentive-compatible and individually rational mechanism tends to zero; below that scale their adjusted mean-thresholding mechanisms are eventually budget balanced ex ante and asymptotically efficient. The present analysis uses this financing phenomenon; it does not rediscover it.
+
+Moosavi Ramezanzadeh and Awan~\cite[Theorem~4.8]{MRA26} study a public good under locally private signals. In their reduced-form problem, the sign of the lower endpoint of the valuation distribution determines whether the largest revenue is asymptotically linear, of square-root order, or exponentially small. At a zero endpoint the leading term is $\sigma\sqrt n/\sqrt{2\pi}$, with a standard deviation $\sigma$ defined there, and their Proposition~4.12 gives a Gaussian local limit at the scale $\sqrt n$. Their near-boundary analysis is likewise a precedent, not a new result here.
+
+The distinction is the object being scaled. In the present model the collective financing fluctuation remains of order $N^{-1/2}$ per incumbent. Competitive supplier procurement introduces a separate scale, $(ar_N)^{-1/\alpha}$, and the frontier is governed by the normalized difference between a Gaussian financing term and an independent Weibull procurement term. The $\sqrt N$ supplier count of the uniform model is therefore not a new universal financing threshold. What is added is the exact joint adoption frontier, its distribution-dependent contractual recovery law, and the associated state-by-state implementation and design-cost comparison. Classical central-limit and extreme-value theory, fractional-knapsack duality, and ordinary reserve auctions are the mathematical ingredients.
+
+\subsection{Stipulated damages and Aghion--Bolton}
+Aghion and Bolton~\cite[p.~391, equation~(4)]{AB87} study an incumbent's contract with a buyer that stipulates a purchase price $P$ and a payment $P_0$ if the buyer switches to an entrant. If the buyer values the two products equally, an entrant can attract the buyer by offering a price no greater than $P-P_0$. The incumbent can use the contractual terms to appropriate some entrant surplus, potentially excluding efficient entrants. Their benchmark features an incumbent offering a contract and an entrant whose cost is uncertain; the incumbent--buyer coalition's strategic incentive is central.
+
+The contractual correspondence in our setting is direct. For a clause holder with original payment $P_i$ and full-release payment $D_i$, its retained payment after a partial release $y$ is $P_i(1-y)+D_i y$. Thus
+\begin{equation}b_i=P_i-D_i,\qquad D_i=P_i-b_i.\end{equation}
+For clause holders $b_i=B$. The advance release term is therefore economically equivalent to an agreed net payment reduction, or to the difference between the original price and stipulated damages. It is not a new class of contract. The sign convention matters: $D_i$ is retained by or paid to the incumbent when released, while $B$ measures the saving available to fund replacement. In our model, more generous release rights increase this saving. At the original contracting price in equation~\eqref{eq:original-payment}, $D_i\ge0$ when $B\le\mu$ and outside utility is nonnegative.
+
+The difference from Aghion--Bolton lies in the many-incumbent collective release problem and the asymptotic object being calculated. Here the manufacturer offers original contracts, incumbent costs are initially unknown even to incumbents, the later replacement budget depends on collective release, and competition occurs among many independently informed innovative suppliers. The aim is not to optimize entry deterrence by a monopolist, but to characterize the minimum scope and optimal cost of initial contract design when replacement opportunities must finance themselves. The present model does not imply that the Aghion--Bolton inefficiency survives their own competitive-entrant or renegotiation counter-regimes.
+
+Diamond and Maskin~\cite{DM79,DM81} analyze how contractual remedies shape decentralized search and switching between relationships. Spier and Whinston~\cite{SW95} show that renegotiation alone can remove the exclusionary effect in the Aghion--Bolton benchmark, whereas reliance investment together with renegotiation can restore it; they also identify efficient private stipulation when entrants price competitively under their model's assumptions. These results are essential context. Our contractual design is a specified restricted implementation, not a claim that private stipulation in general creates or cures inefficiency. We do not model reliance investment, legal enforceability beyond the stated clauses, competing manufacturers, or the welfare effects of strategic exclusion. In our search we did not find the Gaussian--exponential frontier, the $1/r_N$ clause scale, or the costly-design frontier in the contract-remedy or holdout literature. The established square-root financing rate is not claimed.
+
+\begin{table}[htbp]\centering\caption{Positioning the main analysis relative to two established research traditions.}\small
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}XX@{}}\toprule
+& Aghion--Bolton and related remedies & Present model\\\midrule
+Primary friction & Strategic extraction of an entrant's surplus and contractual exclusion & Private-information holdout across many incumbent obligations\\[3pt]
+Initial contracting & Contract price and stipulated damages & Adjustable original prices, fixed release terms on selected contracts\\[3pt]
+Role of entrants & Entry decision and strategic pricing & Independent supplier competition and reverse auctions\\[3pt]
+Quantitative question & Incentives to deter or permit entry & Exact adoption frontier and cost of initial design\\\bottomrule\end{tabularx}\end{table}
+
+The contribution of the main text is narrower and more quantitative:
+\begin{itemize}
+\item the exact Gaussian--exponential competition--coordination frontier for uniform supplier costs (Theorem~\ref{thm:frontier}), including local positive and negative cost shifts, and its Gaussian--Weibull generalization to regular lower tails (Theorem~\ref{thm:weibull});
+\item the sharp leading coefficient in the subcritical regime with uniform costs (Theorem~\ref{thm:sharp});
+\item the explicit frontier, within the stipulated class of institutions for clause holders, when a vanishing fraction of advance clauses is introduced (Theorem~\ref{thm:flex} for uniform costs, Theorem~\ref{thm:weibull-flex} for regular lower tails), with a matching state-by-state financially feasible sequential implementation (Theorem~\ref{thm:df}) and, for uniform costs, an explicit adoption-gap rate (Proposition~\ref{prop:gap});
+\item original-contract compensation and optimal costly initial design (Proposition~\ref{prop:neutrality}, Theorem~\ref{thm:design}), including the dependence of the design-cost threshold on the lower tail (Proposition~\ref{prop:general-design}), conditional on the stipulated contract class and a separate replacement budget;
+\item the robustness of the subcritical obstruction to some additional project-driven entry.
+\end{itemize}
+The threshold optimizer itself is standard fractional-knapsack duality applied to virtual surplus, and the limit uses classical probability theory. The self-financing auction construction uses familiar reserve-price and concentration techniques; the particular endogenous transaction-financing setting and rate should be compared with Balkanski and Hartline~\cite{BH16} and work on large-market budget feasibility. Expressions of the form $1-e^{-m}$ also appear as competitive ratios in that literature (Anari, Goel, and Nikzad~\cite{AGN14}); the resemblance is only that both come from an exponential large-market limit: here $1-e^{-m}$ is the limit, as $r\to\infty$, of the probability that the lowest of $r$ uniform costs lies within $m/r$ of the floor. Sequential allocation under a budget that is replenished along the way is studied in online learning (Kumar and Kleinberg~\cite{KK22}), where with known distributions the regret against the fluid benchmark is reported to be bounded; this suggests that the term $\sqrt{\log N/N}$ in Proposition~\ref{prop:gap} may not be sharp, a point we do not pursue. The $\sqrt N$ scale itself and the three regimes by the sign of the lower endpoint are known from~\cite{XX23,MRA26,Hellwig03,KY13}, as stated in the Introduction. The Gaussian--Weibull frontier and its Gaussian--exponential special case are local analyses around the Mailath--Postlewaite boundary, not generic predictions for arbitrary economies. The particular frontier, leading coefficient, and contractual-flexibility comparison should be read against the literature on public-good provision, procurement, holdout, and large-market mechanism design, including Rong~\cite{Rong14}, Gresik and Satterthwaite~\cite{GS89}, and Rustichini, Satterthwaite, and Williams~\cite{RSW94}. Our search of this literature was not exhaustive.
+
+
+\section{Conclusion}\label{sec:conclusion}
+The main text quantifies collective holdout under competition, private information, and enforceable obligations. The square-root financing scale and the three drift regimes are known from public-good theory. Combining that financing scale with procurement from suppliers whose costs have a regular lower tail of exponent $\alpha$ yields a critical supplier count per category of order $N^{\alpha/2}$ and an exact Gaussian--Weibull adoption frontier. For uniform costs the count is of order $\sqrt N$ and the sharp small-competition adoption coefficient is $0.27479023$. These are local asymptotic laws, not universal claims about markets.
+
+Initial design provides a route out of the trap. In the subcritical regime at the identical cost floor, a clause share of order $(ar_N)^{-1/\alpha}$, which is $1/r_N$ for uniform costs, can change vanishing adoption to positive adoption; full limiting adoption requires the normalized margin $(1+1/\alpha)\Gamma(1+1/\alpha)$, which equals $2$ for uniform costs. Sequential reserve auctions attain the limiting clause frontier of the stipulated class without external borrowing or realized deficits; the interior adoption gap $O(r_N^2/N+\sqrt{\log N/N})$ is proved for uniform costs and is not asserted for other lower tails. Original participation and real design costs are accounted for: the inverse frontier determines the cost of initiating recovery. With uniform costs the critical normalized design cost is $(B-1)/2$; other lower tails give different thresholds. These results rely on enforceable terms, regular independent cost laws and separate replacement-stage funding, not on unrestricted contingent contracting or free wealth from initial compensation.
+
+The two annexes are independent mathematical investigations. Annex A gives a sharp information--profit constraint on self-financing speculative price discovery. Annex B studies conditional CES welfare under shrinking margins, distinguishing a homogeneity-driven jump from a curvature-induced continuous transition. Together the three models distinguish productive opportunities and knowledge from the incentives and financing required to realize them. They do not establish the universal failure of the invisible hand or the superiority of central planning. The no-clause deficit-free frontier and a fuller contracting equilibrium remain open.
+
+\begin{table}[htbp]\centering\caption{The three investigations and their different mechanisms.}\small
+\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}XX@{}}\toprule
+Part & Established insight & Quantitative refinement here\\\midrule
+Main text & Private-information holdout and stipulated remedies can impede efficient change. & Gaussian--Weibull competition frontier; sharp constant for uniform costs; clause and design-cost laws that depend on the lower tail; self-financing recovery.\\[3pt]
+Annex A & Costly information and fully informative prices are in tension. & Sharp projection bound and fixed-liquidity informativeness ceiling.\\[3pt]
+Annex B & Incentive rents and complementarity can obstruct procurement. & Conditional limiting CES welfare optimization, curvature law, and deficit-free approximation.\\\bottomrule\end{tabularx}\end{table}
+
+
+\section{How this work was carried out}\label{sec:ai}
+
+This work was carried out by the author with extensive use of two AI systems, Astra~6.2 (OpenAI) and Claude
+Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step
+guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set
+the standards of verification, and required independent re-derivations, recomputation of the numbers and
+adversarial readings before a claim was kept. Under that direction the AI systems were used to derive and
+check proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors.
+The results have not yet been peer reviewed.
+
+Status of the claims. Every derivation in the main text, including the lower-tail extension of Sections~\ref{sec:weibull} and~\ref{sec:general-flex}, and in the two annexes was redone independently in two separate AI-assisted readings, and every number in the tables and in the text was recomputed by programs written independently of those that first produced them. The readings found no error in a theorem, a formula or a number; the changes they asked for (assumptions stated in full, and wording that claimed more than is proved) are made in this version. Theorems~\ref{thm:frontier}, \ref{thm:sharp} and~\ref{thm:df} were also compared with simulations of finite economies; in the simulations of the sequential mechanism, for uniform costs and for three other lower tails, the account was never negative. Three limits should be kept in mind. The passage from finite economies to the limiting problem in Annex~\ref{app:ces} is given in outline, not as a complete proof. For general lower tails the self-financing mechanism is proved by reference to the proof of Theorem~\ref{thm:df}, the upper bound in the costly-design problem is given in outline, the remark on other incumbent distributions is stated without proof, and no finite-size rate is claimed. The optimality statements for advance clauses and for costly design hold in the stipulated class (a fixed fee $B$, clause holders who pay the fee and send no report, and a separate replacement budget); nothing is proved outside it.
+
+\begin{thebibliography}{99}
+\bibitem{AB87} P. Aghion and P. Bolton, Contracts as a barrier to entry, \emph{American Economic Review} 77 (1987), 388--401.
+\bibitem{AGN14} N. Anari, G. Goel and A. Nikzad, Mechanism design for crowdsourcing: an optimal $1-1/e$ competitive budget-feasible mechanism for large markets, \emph{Proceedings of the 55th IEEE Symposium on Foundations of Computer Science} (2014). \url{https://doi.org/10.1109/FOCS.2014.36}
+\bibitem{BH16} E. Balkanski and J. D. Hartline, Bayesian budget feasibility with posted pricing, \emph{Proceedings of the 25th International Conference on World Wide Web} (2016), 189--203. \url{https://doi.org/10.1145/2872427.2883032}
+\bibitem{BM02} P. Battigalli and G. Maggi, Rigidity, discretion, and the costs of writing contracts, \emph{American Economic Review} 92 (2002), 798--817.
+\bibitem{CdV05} S. Caserta and C. G. de Vries, Auctions with numerous bidders, Tinbergen Institute Discussion Paper 2005-031/2 (2005). \url{https://doi.org/10.2139/ssrn.691761}
+\bibitem{DM79} P. A. Diamond and E. Maskin, An equilibrium analysis of search and breach of contract, I: Steady states, \emph{Bell Journal of Economics} 10 (1979), 282--316.
+\bibitem{DM81} P. A. Diamond and E. Maskin, An equilibrium analysis of search and breach of contract, II: A non-steady state example, \emph{Journal of Economic Theory} 25 (1981), 165--195. \url{https://doi.org/10.1016/0022-0531(81)90001-6}
+\bibitem{Gnedenko43} B. Gnedenko, Sur la distribution limite du terme maximum d'une s\'erie al\'eatoire, \emph{Annals of Mathematics} 44 (1943), 423--453. \url{https://doi.org/10.2307/1968974}
+\bibitem{GS89} T. A. Gresik and M. A. Satterthwaite, The rate at which a simple market converges to efficiency as the number of traders increases: an asymptotic result for optimal trading mechanisms, \emph{Journal of Economic Theory} 48 (1989), 304--332. \url{https://doi.org/10.1016/0022-0531(89)90128-2}
+\bibitem{GS80} S. J. Grossman and J. E. Stiglitz, On the impossibility of informationally efficient markets, \emph{American Economic Review} 70 (1980), 393--408.
+\bibitem{Hayek45} F. A. Hayek, The use of knowledge in society, \emph{American Economic Review} 35 (1945), 519--530.
+\bibitem{Hellwig03} M. F. Hellwig, Public-good provision with many participants, \emph{Review of Economic Studies} 70 (2003), 589--614. \url{https://doi.org/10.1111/1467-937X.00257}
+\bibitem{KY13} R. Kleinberg and Y. Yuan, On the ratio of revenue to welfare in single-parameter mechanism design, \emph{Proceedings of the 14th ACM Conference on Electronic Commerce} (2013), 589--602. \url{https://doi.org/10.1145/2482540.2482584}
+\bibitem{KW12} S. D. Kominers and E. G. Weyl, Holdout in the assembly of complements: a problem for market design, \emph{American Economic Review: Papers \& Proceedings} 102 (2012), 360--365. \url{https://doi.org/10.1257/aer.102.3.360}
+\bibitem{KK22} R. Kumar and R. Kleinberg, Non-monotonic resource utilization in the bandits with knapsacks problem, \emph{Advances in Neural Information Processing Systems} 35 (2022). arXiv:2209.12013.
+\bibitem{Kyle85} A. S. Kyle, Continuous auctions and insider trading, \emph{Econometrica} 53 (1985), 1315--1335.
+\bibitem{MP90} G. J. Mailath and A. Postlewaite, Asymmetric information bargaining problems with many agents, \emph{Review of Economic Studies} 57 (1990), 351--367.
+\bibitem{MRA26} B. Moosavi Ramezanzadeh and J. Awan, Public good provision under locally private signals, arXiv:2606.24013 (2026).
+\bibitem{MS83} R. B. Myerson and M. A. Satterthwaite, Efficient mechanisms for bilateral trading, \emph{Journal of Economic Theory} 29 (1983), 265--281.
+\bibitem{Resnick87} S. I. Resnick, \emph{Extreme Values, Regular Variation, and Point Processes}, Springer, New York, 1987.
+\bibitem{Rob89} R. Rob, Pollution claim settlements under private information, \emph{Journal of Economic Theory} 47 (1989), 307--333. \url{https://doi.org/10.1016/0022-0531(89)90022-7}
+\bibitem{Rong14} K. Rong, Proportional individual rationality and the provision of a public good in a large economy, \emph{Journal of Mathematical Economics} 51 (2014), 187--196. \url{https://doi.org/10.1016/j.jmateco.2013.11.004}
+\bibitem{RCS12} P. Roy Chowdhury and K. Sengupta, Transparency, complementarity and holdout, \emph{Games and Economic Behavior} 75 (2012), 598--612. \url{https://doi.org/10.1016/j.geb.2012.01.003}
+\bibitem{RSW94} A. Rustichini, M. A. Satterthwaite and S. R. Williams, Convergence to efficiency in a simple market with incomplete information, \emph{Econometrica} 62 (1994), 1041--1063.
+\bibitem{SW95} K. E. Spier and M. D. Whinston, On the efficiency of privately stipulated damages for breach of contract: entry barriers, reliance, and renegotiation, \emph{RAND Journal of Economics} 26 (1995), 180--202. \url{https://doi.org/10.2307/2555912}
+\bibitem{VX26} S. Viswanathan and H. Xing, Flexible information acquisition in the Kyle model, arXiv:2603.21842 (2026).
+\bibitem{XX23} J. Xi and H. Xie, Strength in numbers: robust mechanisms for public goods with many agents, \emph{Social Choice and Welfare} 61 (2023), 649--683. \url{https://doi.org/10.1007/s00355-023-01466-2}
+\end{thebibliography}
+
+\appendix
+\numberwithin{equation}{section}\numberwithin{theorem}{section}\numberwithin{figure}{section}\numberwithin{table}{section}
+\renewcommand{\theHequation}{\thesection.\arabic{equation}}\renewcommand{\theHtheorem}{\thesection.\arabic{theorem}}
+\renewcommand{\theHfigure}{\thesection.\arabic{figure}}\renewcommand{\theHtable}{\thesection.\arabic{table}}
+
+\refstepcounter{section}\label{app:info}
+\section*{Annex~\thesection. The Information Trap: costly knowledge and the speculative profit ceiling}
+This annex is an independent mathematical analysis; it does not use the model of the main text.
+
+\subsection{The economic contradiction}
+A price system cannot communicate information that nobody has produced. Producing information requires resources. When traders acquire information to profit from trading, their incentives depend on retaining an informational advantage. Increasingly informative prices reduce that advantage. Grossman and Stiglitz~\cite{GS80} established the fundamental paradox of costly information acquisition and fully informative markets. The objective here is a quantitative, strategy-independent bound within a competitive market-making framework.
+
+\subsection{The market model}
+Consider $N$ independent economic fundamentals, each with mean zero and variance one, collected in the vector $S$. Researchers may acquire knowledge of individual fundamentals by paying a real economic cost $k>0$ per signal. Acquisition commitments are independent of the realizations of the fundamentals. Let $M$ be the vector of acquired fundamentals, with zero assigned to unresearched components. If $K$ denotes the expected number of distinct acquired signals, then
+\begin{equation} \E\|M\|^2=K. \end{equation}
+Researchers submit speculative orders $X$. Independent, mean-zero liquidity orders $U$ are added to these orders, so $Y=X+U$. Competitive, risk-neutral market makers set prices equal to conditional expected fundamental values:
+\begin{equation} P=\E[S\mid Y]=\E[M\mid Y]. \label{eq:price}\end{equation}
+The second equality follows because unresearched fundamentals remain unpredictable given orders and the acquisition process. If acquisition commitments are public, the conditional expectation includes them. Assume finite second moments and integrable profits. The model permits nonlinear trading strategies, coordination across markets, randomized orders, and unrestricted computation. Researchers cannot observe current liquidity orders before submitting speculative orders: the liquidity orders $U$ are independent of the fundamentals, the acquisition commitments and the speculative orders taken together, and speculative orders depend only on the acquired fundamentals, the commitments and the researchers' own randomization.
+
+\subsection{The information--profit identity}
+Define aggregate expected speculative profit by $\Pi=\E[X^\top(S-P)]$. Competitive pricing implies $\E[S-P\mid Y]=0$, hence $\E[Y^\top(S-P)]=0$. Since $Y=X+U$ and $\E[U^\top S]=0$,
+\begin{equation}\Pi=\E[U^\top P].\label{eq:profit}\end{equation}
+Speculative profits equal the expected losses borne by liquidity traders. Competitive market makers earn zero expected profit. Define $G=\E\|P\|^2$ and $V=\E\|U\|^2$. Conditional expectation is an orthogonal projection in the Hilbert space of square-integrable random vectors. Therefore,
+\begin{align}
+\E\|M-P\|^2&=K-G, & \E[P^\top(M-P)]&=0,\\
+\E[U^\top(M-P)]&=-\Pi.
+\end{align}
+The two vectors $P$ and $M-P$ are orthogonal, and $U$ has projections onto them of opposite sign.
+
+\begin{theorem}[Information--profit frontier]\label{thm:profit}
+If $0<G<K$, then
+\begin{equation}\Pi^2\le VG\left(1-\frac GK\right).\end{equation}
+Equivalently, if $\eta=G/K$ denotes the fraction of acquired signal variance explained by prices, then $|\Pi|\le\sqrt{VK\eta(1-\eta)}$. At either endpoint $\eta=0$ or $\eta=1$, aggregate speculative profit is zero. In particular, $|\Pi|\le\frac12\sqrt{VK}$.
+\end{theorem}
+\begin{proof}
+Apply Bessel's inequality to the two normalized orthogonal vectors:
+\[\frac{\Pi^2}{G}+\frac{\Pi^2}{K-G}\le V.\]
+Rearranging yields the asserted inequality. When $G=0$, $P=0$ almost surely; when $G=K$, $P=M$ almost surely, and independence gives $\E[U^\top M]=0$. The maximum of $\eta(1-\eta)$ is $1/4$. If $K=0$, price informativeness and speculative profits are both zero.
+\end{proof}
+
+\begin{figure}[htbp]\centering\includegraphics[width=.82\linewidth]{information.pdf}\caption{The sharp information--profit ceiling. The plotted ordinate is the absolute profit ceiling normalized by $\sqrt{VK}$, not a prediction that all equilibria attain it.}\end{figure}
+
+\subsection{Sharpness}
+Consider one acquired Gaussian fundamental $S$ with variance one and an independent Gaussian liquidity order $U$ with variance $\sigma^2$. Let the informed trader submit $X=\beta S$, with $\beta\ge 0$. Competitive pricing yields
+\[P=\frac{\beta}{\beta^2+\sigma^2}(X+U),\qquad
+\eta=\frac{\beta^2}{\beta^2+\sigma^2},\qquad
+\Pi=\frac{\beta\sigma^2}{\beta^2+\sigma^2}.\]
+Squaring the last expression yields $\Pi^2=\sigma^2\eta(1-\eta)$. Thus the bound is attained at every $\eta\in(0,1)$ by a linear strategy in a Gaussian example. In the standard single-period equilibrium of Kyle~\cite{Kyle85}, $\beta=\sigma$, giving $\eta=1/2$ and $\Pi=\sigma/2$. The projection inequality generalizes this familiar profit ceiling beyond the linear example, subject to the stated pricing and information assumptions.
+
+The ceiling is a statement about a single round of trading. In Kyle's continuous auction~\cite{Kyle85} the insider's expected profit is $\sigma_u\sigma_v$, twice the one-round value $\tfrac12\sigma_u\sigma_v$, so the bound of Theorem~\ref{thm:profit} does not hold as it stands with repeated or continuous trading. The same projection argument applied round by round gives only $\Pi^2\le VG$, with $G$ the variance of the final price: the financing limit becomes $K\le V/k^2$, and the upper ceiling on informativeness in equation~\eqref{eq:fixed-liquidity} is lost, since in the continuous auction the final price is fully revealing. Costly acquisition of information before trading in a dynamic Kyle model, with an entropy cost in place of a cost per signal, is studied by Viswanathan and Xing~\cite{VX26}.
+
+\subsection{The financing limit}
+Suppose speculative profits are the only source of revenue available to researchers. Voluntary information acquisition requires $kK\le\Pi$ (the actual number of paid acquisitions is at least the number of distinct acquired signals). Theorem~\ref{thm:profit} gives
+\begin{equation} kK\le\frac12\sqrt{VK}\quad\Longrightarrow\quad K\le\frac{V}{4k^2}.\end{equation}
+Thus total liquidity-order variation imposes a mathematical ceiling on how much information speculative profits can finance. If there are $N$ separate markets and each liquidity-order variance equals $s^2/N$, then $V=s^2$ and $K\le s^2/(4k^2)$. The proportion of researched fundamentals tends to zero as $N$ increases. There is no shortage of price dimensions: there is a distinct market for every fundamental.
+
+\subsection{Fixed liquidity and the scope of the collapse result}
+A vanishing liquidity variance in each market is not needed for a quantitative limitation on price discovery. Suppose that liquidity-order variance is a fixed $\sigma_u^2$ per market, and all $N$ fundamentals are acquired. Then $V=N\sigma_u^2$, $K=N$, and participation together with Theorem~\ref{thm:profit} gives
+\begin{equation}
+ k\le\sigma_u\sqrt{\eta(1-\eta)}.
+\end{equation}
+For $0<k\le\sigma_u/2$, the necessary upper bound on attainable informativeness is
+\begin{equation}\eta\le\frac{1+\sqrt{1-4k^2/\sigma_u^2}}2.\label{eq:fixed-liquidity}\end{equation}
+In fact $\eta$ must lie between the two roots of $\eta(1-\eta)=k^2/\sigma_u^2$. This is a necessary financing condition, not a sufficient equilibrium characterization. With publicly observable acquisition commitments, one may condition on the acquired set and replace $V$ by $m\sigma_u^2$ for $m$ acquired signals, because unacquired coordinates have zero prices. Aggregate profits are then at most $m\sigma_u/2$. If $k>\sigma_u/2$, no positive acquisition can be self-financing in this restricted model even with fixed liquidity per market. Conversely, in the usual independent one-insider Gaussian example the Kyle equilibrium can fund acquisition when $k<\sigma_u/2$. Fixed liquidity per market does not imply any universal constant researched share, although it removes the particular asymptotic vanishing-share argument that held total liquidity fixed.
+
+\paragraph{Special case: declining liquidity per market.}
+Suppose acquisition commitments are publicly observable before trading, while findings remain confidential. Conditional on the acquired set of size $m$, unacquired fundamentals have zero conditional expected value and their prices are zero. Only the liquidity-order components associated with acquired fundamentals enter the profit identity. Their total variance is $ms^2/N$. Applying the conditional bound gives
+\[\E[X^\top(S-P)\mid A]\le \frac{ms}{2\sqrt N},\]
+where $A$ is the public acquisition set and $m=|A|$. Taking expectations, acquisition costs $k\E[m]$ cannot be covered by aggregate profit whenever
+\begin{equation}N>\frac{s^2}{4k^2}.\end{equation}
+Consequently $\E[m]=0$ in any voluntary-participation equilibrium with no other sources of research revenue. The conclusion allows randomized acquisition commitments and assumes they are independent of fundamentals and contemporaneous liquidity orders. This complete-collapse corollary depends on the assumed vanishing liquidity per market. The fixed-liquidity bound in equation~\eqref{eq:fixed-liquidity} is the more robust quantitative claim. Neither conclusion is a result about markets with direct, paid research contracts.
+
+\subsection{Institutional interpretation}
+The impossibility is not universal across all information-producing institutions. Downstream businesses may purchase verified research directly, employ researchers, or finance research through voluntary contracts. Such institutions can restore incentives because research revenues no longer depend exclusively on speculation.
+
+For example, let a standard Gaussian fundamental $S$ help a downstream firm choose an action $a$ yielding real surplus $2Sa-a^2$. Without information the optimal choice is zero. A verified report $R=\operatorname{sign}(S)$ permits the choice $a=\E[S\mid R]=R\sqrt{2/\pi}$ and generates expected gross surplus $2/\pi$. If research cost $k$ and verification cost $d$ satisfy $k+d<2/\pi$, there is a voluntary fee $f$ with $k<f<2/\pi-d$ that benefits both parties. This construction uses an actual information contract, including verification costs; it is not free disclosure. Its success illustrates precisely why the information--profit bound cannot be interpreted as an impossibility of all voluntary institutions.
+
+
+\refstepcounter{section}\label{app:ces}
+\section*{Annex~\thesection. The Competitive Efficiency Trap: thin-margin CES procurement and nonuniform convergence}
+This annex is an independent mathematical analysis; it does not use the model of the main text.
+
+\subsection{Competing technologies}
+Consider two technologies producing an identical private final good. The established technology uses publicly accessible methods. The innovative technology procures inputs from privately informed suppliers. There are $N$ input varieties and $r=r_N$ competing innovative suppliers per variety. Marginal costs $c_{ij}$ are independently distributed uniformly on $[1,2]$. Each supplier can provide up to one unit, and total procurement $x_i=\sum_j z_{ij}$ within variety $i$ is at most one.
+
+Innovative output has the CES production function
+\begin{equation} y=\left(\frac1N\sum_{i=1}^N x_i^\rho\right)^{1/\rho},\qquad \rho=1-1/\sigma,\quad\sigma>1.\end{equation}
+As $\sigma\to\infty$, inputs approach perfect substitutes. The established technology's publicly known unit cost is $B_N\ge1$. The maximum incremental value available to finance innovative procurement is $NB_Ny$, representing avoidable established production costs. Consumers' underlying valuation stays fixed. We measure real incremental welfare relative to the established technology. The outside technology can supply the full remaining demand at constant unit cost.
+
+\subsection{The institutional financing constraint}
+For a supplier with privately known cost $c$, let $Q(c)$ denote its expected quantity and $T(c)$ its expected payment. Bayesian truthfulness gives the envelope identity
+\[U(c)=U(2)+\int_c^2 Q(u)\,du,\qquad T(c)=cQ(c)+U(c).\]
+Interim participation requires $U(2)\ge0$. Integration with respect to the uniform type distribution gives $\E[T]\ge\E[(2c-1)Q(c)]$. The expression $2c-1$ is the virtual cost, including the expected rent needed to induce participation and revelation. If the outside cost is publicly observed before reports, apply the identity conditional on that cost.
+
+Let $d_i=\min_j c_{ij}$ and $v_i=2d_i-1$. By the revelation principle and expected financial feasibility, every admissible procurement institution satisfies
+\[\E\left[NB_Ny-\sum_{i,j}(2c_{ij}-1)z_{ij}\right]\ge0,\qquad \E\left[NB_Ny-\sum_i v_ix_i\right]\ge0.\]
+Write $m=\sigma-1$ and define the virtual CES unit-cost index
+\begin{equation}H_N=\left(\frac1N\sum_i v_i^{-m}\right)^{-1/m}.\end{equation}
+H\"older's inequality gives
+\[\frac1N\sum_i x_i^\rho\le\left(\frac1N\sum_i v_ix_i\right)^\rho\left(\frac1N\sum_i v_i^{-m}\right)^{1-\rho},\]
+so $\sum_i v_ix_i\ge NH_Ny$. Therefore the universal financing restriction within this model is
+\begin{equation}\E[(H_N-B_N)y]\le0.\label{eq:cesbudget}\end{equation}
+
+\subsection{The joint competition--substitution limit}
+Suppose $r\to\infty$, $(\sigma-1)/r\to\lambda$, and $r(B_N-1)\to\theta$ in probability and in $L^1$. For the frontier below assume $0<\lambda<\infty$ and $1<\theta<2$. A useful outside-cost construction is $B_N=N^{-1}\sum_i\min_{1\le j\le s}a_{ij}$ for independent, publicly available $a_{ij}\sim U[1,2]$, independent of private supplier costs. If $s/r\to\alpha>0$, the expectation of each minimum is $1+1/(s+1)$, giving $\theta=1/\alpha$. The normalized minima have uniformly bounded exponential moments, so this public outside cost concentrates exponentially. This motivates, but does not universally derive, the thin-margin scaling.
+
+Let $X_i=d_i-1$. Then $\Pp(X_i>x)=(1-x)^r$ for $0\le x\le1$, and $rX_i\Rightarrow Z$, where $Z\sim\operatorname{Exp}(1)$. For fixed positive $\lambda$, the variables $(1+2X_i)^{-m}$ are bounded by one and their expectations converge to $1/(1+2\lambda)$. Concentration and logarithms yield
+\begin{equation}r(H_N-1)\xrightarrow{p}g(\lambda),\qquad g(\lambda)=\frac{\ln(1+2\lambda)}{\lambda}.\end{equation}
+The continuous extension is $g(0)=2$. For $m/r\to0$, define $D_i=(r/m)[1-(1+2X_i)^{-m}]$. The bounds $2rX_i-2r(m+1)X_i^2\le D_i\le2rX_i$ imply $\E D_i\to2$ and $\E D_i^2\le8$. A lower-tail Chernoff bound based on $e^{-tD_i}\le1-tD_i+t^2D_i^2/2$ gives the requisite exponential lower-tail concentration at any threshold below two.
+
+\paragraph{Collapse below the threshold.}
+Suppose $\theta<g(\lambda)$. Choose $\theta<b<a<g(\lambda)$. Assume in addition that $r(B_N-1)$ has uniformly bounded second moments and that $\Pp(r(B_N-1)>b)$ is exponentially small in $N$ for each $b>\theta$, as holds for deterministic $B_N$ and for the public minimum-cost construction; without this the conclusion below is $\E[y]\to0$ with no rate. Outside an event of exponentially small probability, $r(B_N-1)\le b$ and $r(H_N-1)\ge a$. On this event the normalized financing deficit per unit of output is at least $a-b>0$. On its complement, $r(B_N-1)$ has a uniformly bounded second moment (as in the public minimum-cost construction) and $H_N\ge1$. Since $0\le y\le1$, equation~\eqref{eq:cesbudget} and Cauchy--Schwarz give $\E[y]\le Ce^{-cN}$, with positive constants $C,c$ that can change from line to line. For deterministic $B_N$, the same argument needs only the concentration of $H_N$. For $\lambda>0$, this follows by Hoeffding's inequality on the average of $(1+2X_i)^{-m}$, with a fixed gap between its limiting mean and the threshold $e^{-\lambda a}$.
+
+Complete procurement from the cheapest suppliers gives $y=1$ and expected real surplus
+\[W_N^*\ge N\left(\E B_N-1-\frac1{r+1}\right)\sim\frac Nr(\theta-1)>0.\]
+The CES mean is at most the arithmetic mean and physical costs are at least one. Hence $W_N(\mathcal M)\le N\E[(B_N-1)y]$. By the same moment and tail bounds,
+\begin{equation}\sup_{\mathcal M}\frac{W_N(\mathcal M)}{W_N^*}\le C'e^{-c'N}.\end{equation}
+The supremum ranges over all admissible institutions, including those with ex-post no-deficit constraints. The result is about incremental cost savings in the thin-margin sequence, not total welfare.
+
+\subsection{The limiting welfare optimization}
+Let $q(z)\in[0,1]$ denote procurement from the least expensive supplier in a variety with normalized minimum cost $z$, and let $Z\sim\operatorname{Exp}(1)$. Write
+\[a=\E[q(Z)],\qquad D(q)=\E[q(Z)\ln q(Z)]-a\ln a,\]
+with $0\ln0=0$. The entropy term $D(q)\ge0$ measures the technological penalty from concentrating procurement among cheaper varieties. To derive it, for $x_i\in[0,1]$ and $\bar x=N^{-1}\sum_i x_i$, expand the power mean near exponent one:
+\begin{equation} y=\bar x-\frac1\sigma\left(\frac1N\sum_i x_i\ln x_i-\bar x\ln\bar x\right)+O(\sigma^{-2}).\label{eq:expand}\end{equation}
+The remainder is uniform in $N$ and $x$. Indeed, for $p\in[3/4,1]$, set $A(p)=N^{-1}\sum_i x_i^p$, $h(p)=A(p)^{1/p}$. For $A>0$, differentiate twice. Since $h\le A$, $A'^2/A\le A''$ by Cauchy--Schwarz, and $x^p(\ln x)^2$ and $A(\ln A)^2$ are uniformly bounded, all terms in $h''$ are bounded by a constant. The all-zero vector is handled separately. The derivative at one is $N^{-1}\sum x_i\ln x_i-\bar x\ln\bar x$.
+
+Using the normalization $r/N$ for total welfare and finance, the limiting functionals are
+\begin{align}
+J_1(q)&=\theta a-\E[Zq(Z)]-D(q)/\lambda,\\
+J_2(q)&=\theta a-2\E[Zq(Z)]-D(q)/\lambda.
+\end{align}
+The limiting first-best surplus and institutionally attainable surplus are
+\begin{equation}J^*=\max_{0\le q\le1}J_1(q),\qquad J^V=\max_{\substack{0\le q\le1\\J_2(q)\ge0}}J_1(q).\label{eq:cesvariational}\end{equation}
+Their ratio is $\mathcal R(\theta,\lambda)=J^V/J^*$.
+
+\paragraph{Reduction from finite economies.}
+The reduction is given in outline. For an arbitrary allocation, real and virtual cost are bounded below by using the minimum in each variety. Order the normalized costs $rX_i$ and represent quantities as a step function of the empirical quantile on $[0,1]$. Couple it to the quantile of an exponential random variable. The expected Wasserstein-1 distance of the empirical distribution to $\operatorname{Exp}(1)$ tends to zero: the distributions converge, and $\Pp(rX_i>t)\le e^{-t}$ supplies uniform integrability and tail control. Bounded quantities make the error in the cost term at most that distance. The mean and entropy terms are unchanged by the quantile representation. Equation~\eqref{eq:expand} has normalized remainder $O(r/\sigma^2)=o(1)$.
+
+The functional $D$ is convex: it is the integral of $q\ln(q/a)$ and joint convexity of relative entropy, with $a$ linear in $q$, establishes the assertion. Averaging random quantile allocations therefore weakly raises both $J_1$ and $J_2$. This supplies the upper bound in the limit even when mechanisms depend on all reports or use randomization. A maximizing sequence has a weakly convergent subsequence in the bounded allocation set (weak compactness in $L^2$); the entropy functional is weakly lower semicontinuous, the linear cost term is weakly continuous, and feasibility passes to the limit.
+
+Conversely, monotone bounded schedules $q$ applied to the minimum supplier cost converge to their stated functionals, by the law of large numbers and the same moment bounds. They are monotone in each individual supplier cost and thus implementable by the procurement envelope payments. With $J_2(q)>0$, the mechanism is financially feasible in expectation for large $N$. If $\theta>g(\lambda)$, mixing an optimal allocation with a strictly feasible monotone allocation approximates boundary optima, since $J_2$ is concave. Below the threshold the preceding collapse proof applies. At equality the exact finite-economy limiting outcome can depend on rates and is not asserted here.
+
+\paragraph{Solving the variational problem.}
+Introduce multiplier $\tau\ge0$ for $J_2\ge0$ and define $\eta=(1+2\tau)/(1+\tau)\in[1,2)$. Maximizing $J_1+\tau J_2$ is equivalent to maximizing
+\[J_\eta(q)=\theta a-\eta\E[Zq(Z)]-D(q)/\lambda.\]
+For $a>0$ the interior first-order condition is $\theta-\eta z-\lambda^{-1}\ln(q(z)/a)=0$. Concavity and the capacity constraint give
+\begin{equation}q_\eta(z)=\min\{1,a\exp[\lambda(\theta-\eta z)]\},\qquad a=\E[q_\eta(Z)].\label{eq:schedule}\end{equation}
+Above the financing threshold, strict feasibility permits the multiplier characterization. Choose $\eta=1$ if the first best is financially feasible; otherwise choose $\eta$ making $J_2=0$. The schedule is nonincreasing in cost. For numerical calculation, let $z_0$ be the point where the schedule reaches one and set $k_\eta=\lambda\eta$. Then
+\begin{align}
+a&=1-\frac{k_\eta}{1+k_\eta}e^{-z_0}=e^{k_\eta z_0-\lambda\theta},\\
+\zeta_\eta&=\E[Zq_\eta(Z)]=1-(z_0+1)e^{-z_0}+e^{-z_0}\left(\frac{z_0}{1+k_\eta}+\frac1{(1+k_\eta)^2}\right),\\
+J_\eta&=\eta(z_0-1+e^{-z_0}),\qquad J_1=J_\eta+(\eta-1)\zeta_\eta,\quad J_2=J_\eta-(2-\eta)\zeta_\eta.
+\end{align}
+These scalar equations describe the positive, capped optimum; the zero-allocation regime and the homogeneous boundary require separate treatment.
+
+\subsection{The homogeneity effect}
+The financial feasibility threshold is $\theta=g(\lambda)$. For $a>0$, let $p=q/a$ be a density relative to the exponential law of $Z$. Let $p_\lambda^*(z)=(1+2\lambda)e^{-2\lambda z}$. The Gibbs identity is
+\begin{equation}J_2(q)=a\left[\theta-g(\lambda)-\frac1\lambda\KL(p\Vert p_\lambda^*)\right].\label{eq:gibbs}\end{equation}
+Nonnegativity of relative entropy yields $J_2(q)\le a[\theta-g(\lambda)]$. At equality the only nonzero feasible rules are $q(z)=A e^{-2\lambda z}$, $0<A\le1$. The feasible cone opens to a nonzero ray, and the optimal point on the ray is $A=1$. Thus the jump is fundamentally a constant-returns effect, not a newly discovered general failure of procurement markets.
+
+At $\lambda_c$ defined by $\theta=g(\lambda_c)$, the right-hand limiting real surplus is $(1+2\lambda_c)^{-2}$: on the ray $J_1=J_2+\E[Zq(Z)]$, and the maximum occurs at $A=1$. Strict feasibility on the positive side gives the lower limit; compactness and equation~\eqref{eq:gibbs} give the matching upper limit. For $\theta=1.5$, $\lambda_c\simeq0.36680049$; the right-hand welfare fraction is about $58.79\%$. Full efficiency becomes attainable at $\lambda\simeq1.08206734$. Figure~\ref{fig:ces} plots the two one-sided regimes, without assigning a finite-sequence limit exactly at the critical value.
+\begin{figure}[htbp]\centering\includegraphics[width=.82\linewidth]{ces.pdf}\caption{The limiting thin-margin welfare frontier for $\theta=1.5$. The discontinuity reflects homogeneity; its finite-sequence value exactly at the critical point is not assigned.}\label{fig:ces}\end{figure}
+
+\subsection{Diminishing returns}
+Introduce integration costs $N\gamma_N y^2/r$, with $\gamma_N\to\gamma\ge0$. The limiting functions are $J_{j,\gamma}=J_j-\gamma a^2$ for $j=1,2$. Write $\Delta=\theta-g(\lambda)$. Financial feasibility and equation~\eqref{eq:gibbs} imply
+\[0\le J_{2,\gamma}(q)\le a\Delta-\gamma a^2.\]
+For fixed positive curvature $\gamma>0$, positive production requires $a\le\Delta/\gamma$. Since $J_{1,\gamma}\le\theta a$, the welfare frontier becomes continuous at the boundary. Thus significant diminishing returns eliminate the jump.
+
+The precise near-boundary transition is informative. Suppose $\lambda\to\lambda_c$ from the feasible side, $\gamma\to0$, and $\Delta/\gamma\to t\in[0,\infty]$. Define $M_c=(1+2\lambda_c)^{-1}$. Along the exponential schedule $q=Ae^{-2\lambda z}$, the largest feasible mean is $a=\min\{(1+2\lambda)^{-1},\Delta/\gamma\}$. Its real welfare converges to $M_c\min\{M_c,t\}$.
+
+For the matching upper bound, equation~\eqref{eq:gibbs} implies $\KL(p\Vert p_\lambda^*)\le\lambda(\Delta-\gamma a)$. If $a$ stays bounded away from zero, Pinsker's inequality gives convergence of the normalized allocations; $q\le1$ forces $\limsup a\le M_c$, and the bound on $q/a$ gives uniform integrability of $Z$ under the tilted allocation law. Thus $\E[Zq]\to aM_c$ along subsequences. If $a\to0$, real surplus tends to zero. Therefore
+\begin{equation}J^V_\gamma\longrightarrow M_c\min\{M_c,t\}.\end{equation}
+When $\gamma_N>0$ in every finite economy but $\gamma_N\to0$, the limiting constant-returns jump can survive; curvature must be significant relative to the informational-rent scale to remove it.
+
+\subsection{Financial feasibility in every state}
+The positive limiting frontier above the threshold can be approximated by a deficit-free mechanism satisfying Bayesian incentive compatibility and ex-post individual rationality. This construction is related to large-market budget-feasibility methods (Balkanski and Hartline~\cite{BH16}). The distinctive feature here is an output-dependent financing budget. The following proof records the precise assumptions.
+
+Start from a strictly feasible monotone rule $q$, so $J_2(q)>0$. Approximate it by finitely many strictly decreasing positive quantities on bins of normalized reported cost $r(c-1)$, ending at a fixed cutoff $L$; assign zero above the cutoff. Within each variety choose the lowest reported bin, breaking ties independently and uniformly. The approximation error in both functionals tends to zero with finer bins and larger cutoff, so strict feasibility persists. Denote the baseline interim quantity by $Q^0(c)$ and rent by
+\[R^0(c)=\int_c^2Q^0(u)\,du.\]
+The interim allocation has a strictly positive gap between adjacent bins, uniformly for large $r$: there is probability $(1-L/r)^{r-1}\to e^{-L}>0$ that all competitors lie above the cutoff, in which case the lower bin gets a strictly larger quantity. Within a bin the allocation is constant. Baseline payments have expected total equal to virtual cost.
+
+Fix a small $\delta>0$ and a conservative public outside cost $b^-=1+(\theta-\delta)/r$. When the observed $B_N<b^-$, cancel the project outright. When $B_N\ge b^-$, apply a single confidential-report test $G$, independent of the precise value of $B_N$. Let $y^0$ be proposed production, $\overline C$ the physical cost bound using each winning bin's upper endpoint, and $\overline R_i^0$ the supremum of baseline rent over supplier $i$'s bin. For small $\epsilon>0$, authorize production only if
+\begin{equation} Nb^-y^0\ge\overline C+(1+\epsilon)\sum_i\overline R_i^0.\label{eq:gate}\end{equation}
+Here the sum is over all suppliers, including unsuccessful suppliers. The cost-bin approximation errors can be made small on the scale $N/r$. Indeed, the physical cost error per variety is at most the bin width divided by $r$. Rent is $1$-Lipschitz in actual cost because $Q^0\le1$, and only suppliers below cutoff have positive rent. The number of such suppliers in each variety is binomial with mean $L$, so the expected normalized overestimate tends to zero with the bin width. Each individual rent is at most $L/r$, and the sum of normalized rent within a variety is bounded by $L$ times this binomial count, whose second moments are uniformly bounded. Quantities and normalized cost contributions are also bounded. After using the uniform CES expansion, the law of large numbers and strict positive financial slack imply $\Pp(G)\to1$.
+
+The same conclusion holds uniformly conditional on any one report: only one independent variety block is affected, its normalized contributions remain bounded in expectation uniformly over that report (a binomial count plus one), and its share in the average tends to zero. Therefore $\inf_c p(c)\to1$, where $p(c)=\Pp(G\mid\text{report }c)$ for the confidential-report test. This step uses independent types and fixed binning before the large-market limit. Tie-breaking randomness is included in $G$ and the interim allocations.
+
+Let $Q^G(c)$ be the interim allocation after the test. Cancellation only reduces allocation, so $0\le Q^0(c)-Q^G(c)\le1-p(c)$. Uniform convergence and the strictly positive gaps between bins preserve monotonicity for sufficiently large $N$; allocations remain constant within each bin. Set $R^G(c)=\int_c^2Q^G(u)\,du\le R^0(c)$. In authorized states, pay supplier $i$
+\begin{equation}t_i=\one_G\left[c_i z_i^0+\frac{R^G(c_i)}{p(c_i)}\right].\end{equation}
+In the public cancellation region or if $G$ fails, all allocations and payments are zero. The cost in the formula is the supplier's report, not an independently verified cost.
+
+\textit{Incentives.} Conditional on any public outside cost above $b^-$, the expected payment following report $c$ is exactly $cQ^G(c)+R^G(c)$. Monotonicity and this envelope identity establish Bayesian truthfulness for the conditional game. Below $b^-$, all reports have zero payoff. Thus public information cannot undermine the interim incentive argument.
+
+\textit{Participation.} In an authorized state a truthful supplier receives its actual physical cost plus a nonnegative rent, even if it is not selected. In cancelled states its utility is zero. Thus truthful ex-post utility is nonnegative.
+
+\textit{Budget.} For large $N$, $1/p(c)\le1+\epsilon$ uniformly. On $G$, total payments are at most $\overline C+(1+\epsilon)\sum_i\overline R_i^0\le Nb^-y^0\le NB_Ny^0$ by equation~\eqref{eq:gate}. In every other state, payments and production vanish. The buyer pays no more than its realized avoided cost. Thus for all sufficiently large $N$ the mechanism has no deficit in any state.
+
+Because both tests pass with probability approaching one and normalized surplus has uniformly controlled moments, the construction approximates $J_1(q)$. Taking the finite-bin approximation arbitrarily fine after the large-market limit, and approaching the optimal feasible rule using strictly feasible allocations, proves that the frontier in equation~\eqref{eq:cesvariational} is also attainable under these stricter participation and budget requirements, away from the critical boundary. The same method handles normalized curvature by including its realized integration cost in the test whenever strict financial slack exists. Dominant-strategy implementation of the entire intermediate frontier is not established.
+
+\subsection{Economic limitations}
+This second model depends on incremental economic margins shrinking alongside informational rents. The scaling can arise from competing outside technologies, including the public fallback described above. A background free-entry model with procurement volumes $L_I,L_E$ and entry cost $F$ gives supplier populations approximately $\sqrt{L_I/F}$ and $\sqrt{L_E/F}$, so comparable background sectors can generate a finite ratio. This does not independently derive sector sizes; it is a particular economic explanation for an assumed scaling. The distinction between public fallback costs and private innovative costs is consequential.
+
+With a fixed positive outside margin $B_N\ge1+\delta$, a simple reserve-price procurement mechanism becomes asymptotically efficient. Take reserve $1+r^{-1/2}$, so the fraction of unavailable varieties vanishes: each fails to qualify with probability at most $e^{-\sqrt r}$. Buy from the lowest qualifying supplier at the lesser of the second-lowest bid and the reserve. Proceed only if a sufficiently large fixed fraction of varieties qualifies. The buyer's realized value per purchased unit exceeds the reserve for large $r$ and sufficiently large $\sigma$, since for $K$ qualifying varieties that value is $B_N(K/N)^{1/(\sigma-1)}$. The gate depends only on qualification and does not break dominant-strategy truthfulness; no supplier is paid if the project is cancelled. The mechanism approaches first-best incremental surplus under the bounded outside-cost and increasing-substitutability conditions. Thus Annex B is a quantitative theory of thin-margin procurement, not a general argument against increasing competition.
+
+
+\end{document}
