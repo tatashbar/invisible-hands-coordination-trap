@@ -1,12 +1,12 @@
 # The Invisible Hand's Coordination Trap: Competition, Holdout, and the Economics of Initial Contract Design
 
-Tohid Atashbar. Version v1.0, 5 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.1, 6 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24856107 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24856108 .
 
 ## What this is
 
-A paper (`paper/coordination_trap.pdf`, 43 pages, with its LaTeX source and figures) and the programs that
+A paper (`paper/coordination_trap.pdf`, 52 pages, with its LaTeX source and figures) and the programs that
 recompute its numbers and compare its limit theorems with simulated finite economies (`scripts/`).
 
 ## The question
@@ -23,17 +23,24 @@ worth their cost?
   fraction converges to `inf_h E[(1 + D/h)_+]`, where `D` is a Gaussian financing term minus an independent
   procurement term. For uniform supplier costs the procurement term is exponential and the critical number of
   suppliers is of order `sqrt N` (Theorem 1). For supplier costs with a regular lower tail of exponent `alpha`
-  the term is Weibull and the critical number is of order `N^(alpha/2)` (Theorem 6).
+  the term is Weibull and the critical number is of order `N^(alpha/2)` (Theorem 7).
 - The sharp constant for uniform costs. For `1 << r << sqrt N` the optimal adoption fraction is asymptotically
   `0.27479023 r / sqrt N` (Theorem 2).
 - Release clauses. A vanishing share of contracts with an advance release term, of order `r^(-1/alpha)`, moves
   adoption from zero to a positive level and can restore full limiting adoption; the frontier is explicit
-  (Theorems 3 and 7).
+  (Theorems 3 and 8).
 - A self-financing mechanism. Sequential reserve auctions attain the clause frontier asymptotically with no
   deficit in any realized state (Theorem 4), with a rate for uniform costs (Proposition 1).
 - Costly design. The optimal number of clauses for a given cost of writing them, with a critical cost
   `(B - 1)/2` for uniform costs and a threshold that depends on the lower tail in general (Theorem 5,
-  Proposition 4).
+  Proposition 7).
+- Financing (new in version 1.1, uniform costs). Why the replacement project cannot simply borrow: borrowing
+  against the project itself is already allowed (Proposition 3); the manufacturer's own gain from repricing the
+  original contracts can fund the project only through escrowed funds raised against a pledgeable share of it.
+  A pledgeable share `l / r` acts like a costless clause margin `l / 2` (Theorem 6), so the trap needs a share
+  of order smaller than `1 / r`. In the holdout regime with a fixed cost gap `eps` the threshold is the share
+  `2 eps` (Proposition 4). A cost of outside funds of order `r` or less per unit does not produce the trap
+  (Proposition 5). Costly design with pledgeable income: Corollary 1.
 - Two independent annexes. Annex A: a bound linking the information in prices to speculative profit. Annex B: a
   limiting procurement problem with CES technology and thin margins.
 
@@ -45,7 +52,7 @@ worth their cost?
 - Stipulated damages as a contractual instrument: Aghion and Bolton (1987), Spier and Whinston (1995).
 - The Weibull limit for the lowest of many costs is classical; Caserta and de Vries (2005) use it for revenue in
   large auctions.
-- The results listed above were not found in what was searched. The search was not exhaustive.
+- The results listed above were not found in what was searched.
 
 ## Limits
 
@@ -53,6 +60,8 @@ worth their cost?
   critical regime is local (the innovative cost floor lies within order `1/sqrt N` of the boundary).
 - The clause and design results hold in a stipulated class of institutions (a fixed release fee, clause holders
   who send no report, a separate replacement budget). Nothing is proved outside it.
+- The financing section treats uniform supplier costs only, takes limited pledgeability as an assumption that is
+  motivated by the cited literature and not derived, and for the critical regime gives an upper bound only.
 - The passage from finite economies to the limiting problem in Annex B is given in outline.
 - The annex bound on price informativeness holds for a single round of trading.
 - Nothing here contradicts the First Welfare Theorem.

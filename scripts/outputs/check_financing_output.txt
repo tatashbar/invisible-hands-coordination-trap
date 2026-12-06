@@ -1,0 +1,83 @@
+== 1. Identity F_m(z) + (l/2)(1 - exp(-z)) = F_{m + l/2}(z)
+PASS  identity, 1000 random points, largest gap 5.55e-16
+== 2. Frontier with pledgeable income: p(m + l/2); thresholds
+PASS  p(0) = 0 and p(2) = 1
+PASS  no clauses: full adoption exactly from l = 4
+PASS  clause share worth of a pledgeable share at B = 1.25: (mu - 1)/(B - 1) = 2
+PASS  p(0.5) = 42.32% (table of the paper)
+PASS  p(1.0) = 71.53% (table of the paper)
+PASS  p(1.5) = 90.34% (table of the paper)
+PASS  p(2.0) = 100.00% (table of the paper)
+== 3. Q(m, g): root form against dual form
+   m= 0.00 g=0.050  root form 0.2151081007  dual form 0.2151081007
+   m= 0.00 g=0.500  root form 0.6175964304  dual form 0.6175964304
+   m= 0.00 g=1.500  root form 0.9322976596  dual form 0.9322976596
+   m= 0.50 g=0.300  root form 0.6851463767  dual form 0.6851463767
+   m= 1.00 g=0.700  root form 0.9595411380  dual form 0.9595411380
+   m=-0.50 g=1.000  root form 0.6903985890  dual form 0.6903985890
+   m= 1.50 g=0.200  root form 0.9553393709  dual form 0.9553393709
+   m= 0.00 g=1.999  root form 0.9999545400  dual form 0.9999545400
+PASS  largest gap 1.94e-16
+PASS  dQ/dg = 1/(2z - m) at m=0.0 g=0.5: 0.520140 against 0.520140
+PASS  dQ/dg = 1/(2z - m) at m=0.5 g=0.3: 0.552091 against 0.552091
+PASS  dQ/dg = 1/(2z - m) at m=1.0 g=0.7: 0.184674 against 0.184674
+== 4. Table: deadweight premium on outside funds, no clauses (m = 0)
+   theta=0.05  g=1.9191  adoption=99.3262%  net=0.40067   closed form adoption 99.3262%
+PASS  row theta=0.05
+   theta=0.10  g=1.4254  adoption=91.7915%  net=0.31642   closed form adoption 91.7915%
+PASS  row theta=0.10
+   theta=0.25  g=0.5285  adoption=63.2121%  net=0.18394   closed form adoption 63.2121%
+PASS  row theta=0.25
+   theta=0.50  g=0.1804  adoption=39.3469%  net=0.10653   closed form adoption 39.3469%
+PASS  row theta=0.50
+   theta=1.00  g=0.0530  adoption=22.1199%  net=0.05760   closed form adoption 22.1199%
+PASS  row theta=1.00
+== 5. Table: costly design with pledgeable income, B = 1.25
+   l=0.0 k=0.0250  m*=1.7430 adoption=96.226% net=0.30684
+PASS  row l=0.0 k=0.0250
+   l=0.0 k=0.0625  m*=0.9352 adoption=68.380% net=0.10811
+PASS  row l=0.0 k=0.0625
+   l=0.0 k=0.1000  m*=0.3249 adoption=29.155% net=0.01581
+PASS  row l=0.0 k=0.1000
+   l=0.5 k=0.0250  m*=1.4930 adoption=96.226% net=0.33184
+PASS  row l=0.5 k=0.0250
+   l=0.5 k=0.0625  m*=0.6852 adoption=68.380% net=0.17061
+PASS  row l=0.5 k=0.0625
+   l=0.5 k=0.1000  m*=0.0749 adoption=29.155% net=0.11581
+PASS  row l=0.5 k=0.1000
+   l=1.0 k=0.0250  m*=1.2430 adoption=96.226% net=0.35684
+PASS  row l=1.0 k=0.0250
+   l=1.0 k=0.0625  m*=0.4352 adoption=68.380% net=0.23311
+PASS  row l=1.0 k=0.0625
+   l=1.0 k=0.1000  m*=0.0000 adoption=42.317% net=0.21158
+PASS  row l=1.0 k=0.1000
+   l=2.0 k=0.0250  m*=0.7430 adoption=96.226% net=0.40684
+PASS  row l=2.0 k=0.0250
+   l=2.0 k=0.0625  m*=0.0000 adoption=71.533% net=0.35767
+PASS  row l=2.0 k=0.0625
+   k_c(0.0) = 0.12500 (formula), 0.12501 (slope of the frontier)
+PASS  k_c(0.0) = 0.1250
+   k_c(0.5) = 0.10541 (formula), 0.10541 (slope of the frontier)
+PASS  k_c(0.5) = 0.1054
+   k_c(1.0) = 0.08810 (formula), 0.08810 (slope of the frontier)
+PASS  k_c(1.0) = 0.0881
+   k_c(2.0) = 0.05910 (formula), 0.05910 (slope of the frontier)
+PASS  k_c(2.0) = 0.0591
+== 6. Holdout regime: threshold lambda_c = eps/(mu - 1) and the construction above it
+PASS  eps=0.1 lam=0.25: an eta with eps + eta < (1 - eta) lam/2 exists (eta=0.0200)
+PASS  eps=0.2 lam=0.45: an eta with eps + eta < (1 - eta) lam/2 exists (eta=0.0184)
+PASS  eps=0.3 lam=0.65: an eta with eps + eta < (1 - eta) lam/2 exists (eta=0.0170)
+PASS  range of a summand of A^lambda is 2 - lambda <= 2 (lambda=0.0)
+PASS  range of a summand of A^lambda is 2 - lambda <= 2 (lambda=0.3)
+PASS  range of a summand of A^lambda is 2 - lambda <= 2 (lambda=1.0)
+== 7. Simulation of the escrow-funded sequential mechanism (no clauses, uniform costs)
+   N=1000000 r=40 l=2.0 lambda=0.050  finite-r root z=1.2521, target z=1.2333, reserve 1.03083
+   limit p(l/2) = 0.7153; target adoption at finite r 0.7143; anticipated 0.7123; realized 0.7141
+   escrow per incumbent 0.01781 (pledgeable lambda*phat/2 = 0.01781); escrow spent per incumbent 0.01765
+   lowest account 157.64; times the gate stopped an auction: 0
+PASS  account never negative
+PASS  gate never used
+PASS  realized adoption at least the anticipated adoption
+PASS  escrow spent no more than the escrow raised
+
+ALL PASSED
