@@ -52,7 +52,7 @@ worth their cost?
 - Stipulated damages as a contractual instrument: Aghion and Bolton (1987), Spier and Whinston (1995).
 - The Weibull limit for the lowest of many costs is classical; Caserta and de Vries (2005) use it for revenue in
   large auctions.
-- The results listed above were not found in what was searched.
+- We did not find an earlier statement of the results listed above.
 
 ## Limits
 
@@ -73,7 +73,7 @@ To rebuild the paper: `pdflatex coordination_trap.tex`, three times, in `paper/`
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of two AI systems, Astra 6.2 (OpenAI) and Claude
+The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude
 Fable 5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio ("The Studio"),
 https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance;
 see the section of that name in the paper. The author is responsible for the content and for any errors.
